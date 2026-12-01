@@ -152,6 +152,7 @@ td.res.win { color: var(--red-hi); }
 .suitart { max-width: 230px; margin: 0 auto; }
 .k-txt { fill: #8e8e9c; font-family: var(--display); }
 .suitart .slot, .suitart .slot rect { fill: none; stroke: #8e8e9c; stroke-width: 1.6; stroke-dasharray: 4 3; }
+.suitart .k-livery { fill: var(--red); stroke: #cdcdd7; stroke-width: 1.8; stroke-linejoin: round; }
 .suitart .a-star { fill: #8e8e9c; }
 .suitart .a-star-light { fill: #cdcdd7; }
 .suitart .k-stripe { fill: none; stroke: #8e8e9c; stroke-width: 1.8; }
@@ -807,7 +808,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
       </div>
       <div class="options" id="suit-options">
         <span>Suit:</span>
-        <button id="opt-suit-sleeve" type="button" aria-pressed="true">Upper-sleeve logo spot (opposite Supercar Driver)</button>
+        <button id="opt-suit-sleeve" type="button" aria-pressed="true">Upper-sleeve logo spot</button>
       </div>
       <div class="options" id="partner-options" hidden>
         <span>Car logo position:</span>
@@ -861,7 +862,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         </figure>
         <figure class="kit">
           <svg class="kitart suitart" viewBox="31 31 832 1938" aria-label="Race suit branding zones">
-            <!-- v9 suit (front) line drawing; crisp Alpinestars marks; SCD wordmark on driver's right upper arm only; empty chest SCD spot on driver's left chest; empty upper-arm placeholder on driver's left arm; no forearm spots; red side panels on torso and legs only -->
+            <!-- v9 suit (front) line drawing; crisp Alpinestars marks; solid red livery panels on the viewer's left chest and viewer's right upper arm; empty chest placeholder on the viewer's right chest and empty upper-arm placeholder on the viewer's left upper arm; no forearm spots; red side stripes on torso and legs only -->
             <path class="k-body" d="M362,48 353,54 346,71 329,89 182,143 174,152 151,201 117,294 84,430 69,524 58,546 50,579 50,624 54,659 45,821 47,863 51,875 63,887 71,911 78,920 93,926 124,925 146,914 155,890 167,875 173,859 173,797 183,736 178,689 190,658 196,588 206,545 213,482 217,478 223,481 230,507 241,765 240,805 230,880 179,1468 168,1560 168,1624 163,1700 166,1875 173,1893 188,1904 192,1911 198,1941 210,1950 228,1954 257,1954 282,1947 289,1939 294,1916 321,1902 334,1884 343,1826 344,1754 353,1629 370,1505 387,1337 401,1260 430,1161 439,1066 445,1058 449,1064 457,1154 486,1254 505,1369 519,1516 536,1638 544,1750 545,1824 551,1874 558,1892 567,1902 595,1916 597,1931 604,1945 631,1954 668,1953 683,1948 691,1941 697,1910 716,1891 722,1876 725,1721 720,1558 710,1477 662,922 646,778 663,494 670,477 676,475 680,482 687,546 697,589 703,659 715,691 710,738 720,798 720,859 727,877 738,890 747,914 765,924 799,926 815,920 822,911 830,887 841,876 846,862 847,797 838,647 842,623 841,573 835,549 824,525 808,426 781,312 752,225 720,147 564,89 546,70 538,53 530,48 504,45Z"/>
             <path class="k-dark" d="M695,1906 628,1914 596,1913 597,1933 600,1942 604,1946 622,1953 662,1954 675,1952 686,1947 693,1940Z"/>
             <path class="k-dark" d="M194,1906 196,1940 211,1951 227,1954 260,1954 280,1949 289,1942 293,1927 293,1912 260,1914Z"/>
@@ -903,21 +904,20 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
             <!-- red side panels: torso and legs only, none on the sleeves, matching the v9 design -->
             <path class="k-stripe" d="M255,465 253,465 241,488 231,499 242,741 242,804 232,878 195,1296 197,1296 211,1223 231,1096 248,954 258,836 264,703 264,592 261,522Z"/>
             <path class="k-stripe" d="M633,458 624,592 624,711 632,865 642,974 660,1117 691,1297 693,1297 659,909 646,804 644,769 651,632 661,499 650,488 635,458Z"/>
-            <!-- SCD wordmark: driver's right / viewer's left UPPER arm only. No sponsor marks or placeholders on either forearm. -->
-            <g class="scd-mark" transform="translate(155 296) rotate(8)">
-              <text class="k-txt" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="800" letter-spacing="0.6" textLength="78" lengthAdjust="spacing">SUPERCAR DRIVER</text>
-            </g>
-            <!-- empty logo placeholder spots: upper arm opposite SCD (driver's left / viewer's right), and chest SCD spot opposite the arm logo (driver's left / viewer's right chest) -->
-            <g class="slot" transform="translate(733 305) rotate(-8)"><rect x="-40" y="-10" width="80" height="20" rx="2"/></g>
+            <!-- solid red livery panels: viewer's left chest (driver's right) and viewer's right upper arm (driver's left), opposite sides -->
+            <rect class="k-livery" x="276" y="255" width="152" height="96" rx="6"/>
+            <g transform="translate(748 318) rotate(-8)"><rect class="k-livery" x="-52" y="-20" width="104" height="40" rx="5"/></g>
+            <!-- empty logo placeholder spots: viewer's left upper arm, and chest on the side opposite the red chest panel (viewer's right) -->
+            <g class="slot" transform="translate(155 296) rotate(8)"><rect x="-40" y="-10" width="80" height="20" rx="2"/></g>
             <rect class="slot" x="492" y="324" width="136" height="28" rx="3"/>
             <!-- branding zones -->
-            <g transform="translate(733 305) rotate(-8)"><rect class="zone" data-zone="suitSleeveUpper" x="-40" y="-10" width="80" height="20" rx="2"/></g>
+            <g transform="translate(155 296) rotate(8)"><rect class="zone" data-zone="suitSleeveUpper" x="-40" y="-10" width="80" height="20" rx="2"/></g>
             <rect class="zone" data-zone="suitChest" x="492" y="324" width="136" height="28" rx="3"/>
           </svg>
           <figcaption>Race suit</figcaption>
         </figure>
       </div>
-      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. Exact positions are agreed with Hitech. The helmet&rsquo;s title sponsor band, above the 40, is for the main sponsor only. The empty upper-sleeve spot, opposite the Supercar Driver arm logo, lights with the sleeve option; the chest spot, on the opposite side to that arm logo, lights with every package.</p>
+      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. Exact positions are agreed with Hitech. The helmet&rsquo;s title sponsor band, above the 40, is for the main sponsor only. The empty upper-sleeve spot lights with the sleeve option; the chest spot lights with every package.</p>
     </div>
   </div>
 </section>
@@ -976,7 +976,7 @@ let partnerChoice = "carNose";
 const hOptions = document.getElementById("helmet-options");
 const hTitle = document.getElementById("opt-helmet-title");
 let helmetTitle = true;
-/* Suit sleeve: empty upper-arm placeholder opposite the drawn Supercar Driver logo. No forearm/lower-arm spots. */
+/* Suit sleeve: empty upper-arm placeholder. No forearm/lower-arm spots. */
 const sOptions = document.getElementById("suit-options");
 const sSleeve = document.getElementById("opt-suit-sleeve");
 let suitSleeve = true;
