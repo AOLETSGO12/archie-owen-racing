@@ -152,6 +152,8 @@ td.res.win { color: var(--red-hi); }
 .suitart { max-width: 230px; margin: 0 auto; }
 .k-txt { fill: #8e8e9c; font-family: var(--display); }
 .suitart .slot, .suitart .slot rect { fill: none; stroke: #8e8e9c; stroke-width: 1.6; stroke-dasharray: 4 3; }
+.suitart .a-star { fill: #8e8e9c; }
+.suitart .a-star-light { fill: #cdcdd7; }
 .suitart .k-stripe { fill: none; stroke: #8e8e9c; stroke-width: 1.8; }
 .k-roll { fill: #0b0b0e; stroke: #cdcdd7; stroke-width: 2.5; }
 .k-visor { fill: #121216; stroke: #cdcdd7; stroke-width: 2.5; }
@@ -805,7 +807,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
       </div>
       <div class="options" id="suit-options">
         <span>Suit:</span>
-        <button id="opt-suit-sleeve" type="button" aria-pressed="true">Sleeve logo spots (both arms)</button>
+        <button id="opt-suit-sleeve" type="button" aria-pressed="true">Upper-sleeve logo spot (opposite Supercar Driver)</button>
       </div>
       <div class="options" id="partner-options" hidden>
         <span>Car logo position:</span>
@@ -859,7 +861,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         </figure>
         <figure class="kit">
           <svg class="kitart suitart" viewBox="31 31 832 1938" aria-label="Race suit branding zones">
-            <!-- v9 suit (front), traced from the v9 preview; brand logos removed; empty placeholder spots on both arms and the chest; red side panels on the torso and legs only -->
+            <!-- v9 suit (front) line drawing; crisp Alpinestars marks; SCD wordmark on driver's right upper arm only; empty chest SCD spot on driver's left chest; empty upper-arm placeholder on driver's left arm; no forearm spots; red side panels on torso and legs only -->
             <path class="k-body" d="M362,48 353,54 346,71 329,89 182,143 174,152 151,201 117,294 84,430 69,524 58,546 50,579 50,624 54,659 45,821 47,863 51,875 63,887 71,911 78,920 93,926 124,925 146,914 155,890 167,875 173,859 173,797 183,736 178,689 190,658 196,588 206,545 213,482 217,478 223,481 230,507 241,765 240,805 230,880 179,1468 168,1560 168,1624 163,1700 166,1875 173,1893 188,1904 192,1911 198,1941 210,1950 228,1954 257,1954 282,1947 289,1939 294,1916 321,1902 334,1884 343,1826 344,1754 353,1629 370,1505 387,1337 401,1260 430,1161 439,1066 445,1058 449,1064 457,1154 486,1254 505,1369 519,1516 536,1638 544,1750 545,1824 551,1874 558,1892 567,1902 595,1916 597,1931 604,1945 631,1954 668,1953 683,1948 691,1941 697,1910 716,1891 722,1876 725,1721 720,1558 710,1477 662,922 646,778 663,494 670,477 676,475 680,482 687,546 697,589 703,659 715,691 710,738 720,798 720,859 727,877 738,890 747,914 765,924 799,926 815,920 822,911 830,887 841,876 846,862 847,797 838,647 842,623 841,573 835,549 824,525 808,426 781,312 752,225 720,147 564,89 546,70 538,53 530,48 504,45Z"/>
             <path class="k-dark" d="M695,1906 628,1914 596,1913 597,1933 600,1942 604,1946 622,1953 662,1954 675,1952 686,1947 693,1940Z"/>
             <path class="k-dark" d="M194,1906 196,1940 211,1951 227,1954 260,1954 280,1949 289,1942 293,1927 293,1912 260,1914Z"/>
@@ -868,10 +870,6 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
             <path class="k-dark" d="M636,119 640,252 664,252 674,262 686,262 712,172 725,171 725,142 711,142 648,119Z"/>
             <path class="k-dark" d="M259,119 246,119 182,143 169,143 169,168 182,168 184,171 202,241 202,249 206,258 218,258 229,247 253,247 253,202Z"/>
             <path class="k-dark" d="M329,88 331,105 346,125 362,140 375,149 391,156 424,163 486,161 507,154 536,135 564,101 564,88 544,66 539,53 535,49 506,45 420,45 358,48 352,54 351,63Z"/>
-            <path class="k-line" d="M682,1643 672,1671 668,1672 660,1668 664,1694 657,1709 655,1730 658,1711 661,1706 664,1706 665,1716 660,1734 660,1748 663,1754 669,1743 673,1708 695,1688 679,1677Z"/>
-            <path class="k-line" d="M193,1618 191,1621 193,1633 205,1662 195,1693 215,1694 228,1726 224,1695 236,1693 220,1673 219,1655 211,1636 217,1655 216,1661 210,1658 202,1629Z"/>
-            <path class="k-line" d="M190,1609 199,1611 218,1630 226,1647 229,1669 251,1698 250,1701 234,1702 242,1777 238,1775 209,1702 184,1700 195,1666 183,1631 183,1616Z"/>
-            <path class="k-line" d="M695,1591 688,1673 707,1684 709,1688 682,1712 675,1754 669,1762 659,1763 652,1754 646,1733 647,1712 655,1691 649,1656 654,1655 666,1661 691,1594Z"/>
             <path class="k-line" d="M675,1301 630,1286 608,1286 566,1305 505,1344 523,1511 559,1513 627,1503 661,1490 682,1474Z"/>
             <path class="k-line" d="M212,1301 205,1474 224,1489 260,1503 314,1512 348,1513 364,1511 382,1344 335,1313 283,1287 275,1285 257,1286Z"/>
             <path class="k-line" d="M441,1010 428,1027 417,1050 403,1102 398,1154 398,1206 402,1248 429,1151 437,1059 441,1037Z"/>
@@ -887,39 +885,39 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
             <path class="k-line" d="M249,229 213,265 229,370 227,422 217,459 232,495 244,478 255,453 263,422 266,398 265,348Z"/>
             <path class="k-line" d="M719,156 684,270 678,365 679,454 682,459 693,553 702,591 704,630 820,529 804,429 784,342 770,293 773,290 741,200 736,198Z"/>
             <path class="k-line" d="M179,154 157,200 152,202 125,273 112,318 115,319 89,428 72,529 188,630 191,590 202,540 213,451 213,411 216,410 218,416 217,445 223,415 224,365 214,302 218,371 218,408 215,409 207,264 198,233 198,201 190,200Z"/>
-            <path class="k-line" d="M676,144 679,145 681,166 694,171 694,174 682,189 683,218 680,222 674,220 672,209 668,208 668,179 663,167 664,162 672,162Z"/>
-            <path class="k-line" d="M676,134 671,160 659,161 666,178 665,203 672,220 680,224 685,221 687,214 685,211 684,189 692,178 698,174 699,170 682,164 680,135Z"/>
             <path class="k-line" d="M401,113 401,150 498,150 498,113Z"/>
             <path class="k-line" d="M262,119 253,218 271,373 268,420 257,460 263,521 266,591 266,704 262,801 442,809 443,788 447,789 447,809 481,808 482,788 486,789 487,808 626,801 622,712 622,586 626,509 632,454 623,419 620,373 627,307 641,233 639,227 634,120 567,96 554,117 534,138 517,150 486,162 485,759 481,758 481,163 447,165 447,758 443,759 442,165 408,162 375,150 359,139 343,123 329,104 326,96Z"/>
-            <path class="k-line" d="M684,1633 685,1640 681,1676 696,1685 698,1688 676,1708 670,1748 667,1754 663,1757 659,1753 657,1743 663,1708 660,1713 660,1723 655,1735 653,1734 652,1729 654,1711 661,1694 657,1666 659,1665 670,1670Z"/>
-            <path class="k-line" d="M694,1593 668,1663 666,1664 651,1657 657,1692 650,1709 648,1730 655,1755 660,1761 666,1761 669,1759 674,1750 677,1737 679,1712 706,1687 686,1674Z"/>
-            <path class="k-line" d="M748,816 748,819 736,828 729,830 719,829 721,826 725,827 736,824 730,823 742,820 745,817 739,816 724,820 721,818 722,815 727,816 737,813 744,813Z"/>
-            <path class="k-line" d="M172,804 168,806 169,814 157,820 168,818 170,823 173,823 169,829 167,822 145,826 141,825 165,813 166,801Z"/>
-            <path class="k-line" d="M310,776 304,781 300,780 305,776Z"/>
-            <path class="k-line" d="M349,762 333,764 331,758 319,768 314,767 302,772 300,774 310,770 314,771 304,775 303,777 302,776 295,779 292,783 295,785 316,776 333,781 333,769 336,766 337,767Z"/>
-            <path class="k-line" d="M377,754 369,754 364,756 360,755 370,756 337,771 338,785 336,787 339,786 338,774 340,772Z"/>
-            <path class="k-line" d="M350,758 338,758 336,756 335,749 333,749 318,762 309,763 306,766 304,765 296,770 289,777 286,785 292,790 300,789 301,787 303,788 306,785 308,786 318,781 334,786 317,780 310,785 308,784 304,786 303,788 293,789 290,788 287,783 299,768 300,769 309,764 320,762 334,750 336,760Z"/>
-            <path class="k-line" transform="translate(892 0) scale(-1 1)" d="M676,144 679,145 681,166 694,171 694,174 682,189 683,218 680,222 674,220 672,209 668,208 668,179 663,167 664,162 672,162Z"/>
-            <path class="k-line" transform="translate(892 0) scale(-1 1)" d="M676,134 671,160 659,161 666,178 665,203 672,220 680,224 685,221 687,214 685,211 684,189 692,178 698,174 699,170 682,164 680,135Z"/>
             <rect class="k-line" x="401" y="763" width="40" height="22"/><text class="k-txt" x="451" y="779" font-size="17" font-weight="800">ARCHIE OWEN</text>
+            <!-- crisp Alpinestars marks (shoulders, hip, legs, cuff fragments) -->
+            <defs>
+              <clipPath id="clip-lcuff"><rect x="40" y="790" width="130" height="55"/></clipPath>
+              <clipPath id="clip-rcuff"><rect x="716" y="790" width="140" height="55"/></clipPath>
+            </defs>
+            <g class="a-star" transform="translate(338.0 772.0) rotate(-6) scale(1.02) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g>
+            <g class="a-star-light" transform="translate(240.0 176.0) rotate(105) scale(0.98) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g>
+            <g class="a-star-light" transform="translate(674.0 178.0) rotate(-90) scale(1.22) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g>
+            <g class="a-star" transform="translate(221.0 1693.0) rotate(92) scale(1.59) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g>
+            <g class="a-star" transform="translate(670.0 1680.0) rotate(-88) scale(1.59) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g>
+            <g clip-path="url(#clip-lcuff)"><g class="a-star" transform="translate(178.0 815.0) rotate(180) scale(0.62) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g></g>
+            <g clip-path="url(#clip-rcuff)"><g class="a-star" transform="translate(708.0 822.0) rotate(180) scale(0.62) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g></g>
             <!-- red side panels: torso and legs only, none on the sleeves, matching the v9 design -->
             <path class="k-stripe" d="M255,465 253,465 241,488 231,499 242,741 242,804 232,878 195,1296 197,1296 211,1223 231,1096 248,954 258,836 264,703 264,592 261,522Z"/>
             <path class="k-stripe" d="M633,458 624,592 624,711 632,865 642,974 660,1117 691,1297 693,1297 659,909 646,804 644,769 651,632 661,499 650,488 635,458Z"/>
-            <!-- empty logo placeholder spots -->
-            <g class="slot" transform="translate(155 296) rotate(8)"><rect x="-40" y="-10" width="80" height="20" rx="2"/></g>
+            <!-- SCD wordmark: driver's right / viewer's left UPPER arm only. No sponsor marks or placeholders on either forearm. -->
+            <g class="scd-mark" transform="translate(155 296) rotate(8)">
+              <text class="k-txt" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="800" letter-spacing="0.6" textLength="78" lengthAdjust="spacing">SUPERCAR DRIVER</text>
+            </g>
+            <!-- empty logo placeholder spots: upper arm opposite SCD (driver's left / viewer's right), and chest SCD spot opposite the arm logo (driver's left / viewer's right chest) -->
             <g class="slot" transform="translate(733 305) rotate(-8)"><rect x="-40" y="-10" width="80" height="20" rx="2"/></g>
-            <g class="slot" transform="translate(782 700) rotate(-2)"><rect x="-40" y="-10" width="80" height="20" rx="2"/></g>
-            <rect class="slot" x="304" y="268" width="104" height="34" rx="3"/>
+            <rect class="slot" x="492" y="324" width="136" height="28" rx="3"/>
             <!-- branding zones -->
-            <g transform="translate(155 296) rotate(8)"><rect class="zone" data-zone="suitSleeveRight" x="-40" y="-10" width="80" height="20" rx="2"/></g>
             <g transform="translate(733 305) rotate(-8)"><rect class="zone" data-zone="suitSleeveUpper" x="-40" y="-10" width="80" height="20" rx="2"/></g>
-            <g transform="translate(782 700) rotate(-2)"><rect class="zone" data-zone="suitSleeveLower" x="-40" y="-10" width="80" height="20" rx="2"/></g>
-            <rect class="zone" data-zone="suitChest" x="304" y="268" width="104" height="34" rx="3"/>
+            <rect class="zone" data-zone="suitChest" x="492" y="324" width="136" height="28" rx="3"/>
           </svg>
           <figcaption>Race suit</figcaption>
         </figure>
       </div>
-      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. Exact positions are agreed with Hitech. The helmet&rsquo;s title sponsor band, above the 40, is for the main sponsor only. Empty logo spots on both sleeves light with the sleeve option; the chest spot lights with every package.</p>
+      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. Exact positions are agreed with Hitech. The helmet&rsquo;s title sponsor band, above the 40, is for the main sponsor only. The empty upper-sleeve spot, opposite the Supercar Driver arm logo, lights with the sleeve option; the chest spot, on the opposite side to that arm logo, lights with every package.</p>
     </div>
   </div>
 </section>
@@ -978,7 +976,7 @@ let partnerChoice = "carNose";
 const hOptions = document.getElementById("helmet-options");
 const hTitle = document.getElementById("opt-helmet-title");
 let helmetTitle = true;
-/* Suit sleeve logos: the arm opposite Supercar Driver's sleeve logo, laid out the same way. */
+/* Suit sleeve: empty upper-arm placeholder opposite the drawn Supercar Driver logo. No forearm/lower-arm spots. */
 const sOptions = document.getElementById("suit-options");
 const sSleeve = document.getElementById("opt-suit-sleeve");
 let suitSleeve = true;
@@ -1003,7 +1001,7 @@ function show() {
   sOptions.hidden = tier !== "principal";
   sSleeve.setAttribute("aria-pressed", String(suitSleeve));
   hTitle.setAttribute("aria-pressed", String(helmetTitle));
-  const on = [suitChoice, ...(tier === "principal" ? [...ZONES.principal, carChoice, ...(helmetTitle ? ["helmetTitle"] : []), ...(suitSleeve ? ["suitSleeveRight", "suitSleeveUpper", "suitSleeveLower"] : [])]
+  const on = [suitChoice, ...(tier === "principal" ? [...ZONES.principal, carChoice, ...(helmetTitle ? ["helmetTitle"] : []), ...(suitSleeve ? ["suitSleeveUpper"] : [])]
            : tier === "partner" ? [...ZONES.partner, partnerChoice] : ZONES[tier])];
   document.querySelectorAll(".zone").forEach(z => z.classList.toggle("on", on.includes(z.dataset.zone)));
 }
