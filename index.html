@@ -149,6 +149,8 @@ td.res.win { color: var(--red-hi); }
 .k-panel { fill: #3a3a45; stroke: #cdcdd7; stroke-width: 2; }
 .k-dark { fill: #17171c; stroke: #cdcdd7; stroke-width: 2; }
 .kitart .k-line { stroke-width: 1.4; }
+.suitart { max-width: 230px; margin: 0 auto; }
+.k-txt { fill: #8e8e9c; font-family: var(--display); }
 .k-roll { fill: #0b0b0e; stroke: #cdcdd7; stroke-width: 2.5; }
 .k-visor { fill: #121216; stroke: #cdcdd7; stroke-width: 2.5; }
 .k-line { fill: none; stroke: #8e8e9c; stroke-width: 1.6; stroke-linecap: round; }
@@ -799,6 +801,10 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         <span>Helmet:</span>
         <button id="opt-helmet-title" type="button" aria-pressed="true">Title sponsor band (main sponsor only)</button>
       </div>
+      <div class="options" id="suit-options">
+        <span>Suit:</span>
+        <button id="opt-suit-sleeve" type="button" aria-pressed="true">Sleeve logos (opposite arm to Supercar Driver)</button>
+      </div>
       <div class="options" id="partner-options" hidden>
         <span>Car logo position:</span>
         <button id="opt-nose" type="button" aria-pressed="true" data-pchoice="carNose">Front of nose</button>
@@ -850,30 +856,71 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
           <figcaption>Helmet</figcaption>
         </figure>
         <figure class="kit">
-          <svg class="kitart" viewBox="0 0 360 520" aria-label="Race suit branding zones">
-            <!-- one-piece race suit, front view -->
-            <path class="k-body" d="M146 34 L110 52 Q92 60 88 80 L60 290 L62 306 L98 306 L100 290 L120 160 L120 300 L118 498 L170 498 L178 342 L182 342 L190 498 L242 498 L240 300 L240 160 L260 290 L262 306 L298 306 L300 290 L272 80 Q268 60 250 52 L214 34 Q180 50 146 34 Z"/>
-            <!-- collar -->
-            <path class="k-panel" d="M146 34 Q180 50 214 34 L216 22 Q180 38 144 22 Z"/>
-            <!-- epaulettes -->
-            <path class="k-panel" d="M112 56 L146 38 L152 50 L118 70 Z M248 56 L214 38 L208 50 L242 70 Z"/>
-            <!-- zip -->
-            <path class="k-line" d="M180 46 L180 330"/>
-            <!-- side stripes on arms and legs -->
-            <path class="k-stripe" d="M92 92 L68 286 M268 92 L292 286 M124 304 L124 486 M236 304 L236 486"/>
-            <!-- elbow and knee seams -->
-            <path class="k-line" d="M76 190 L108 192 M284 190 L252 192 M120 400 L172 400 M188 400 L240 400"/>
-            <!-- belt -->
-            <path class="k-panel" d="M120 266 H240 V286 H120 Z"/>
-            <!-- cuffs and boots -->
-            <path class="k-dark" d="M62 294 H98 V306 H62 Z M262 294 H298 V306 H262 Z M118 478 H170 V498 H118 Z M190 478 H242 V498 H190 Z"/>
-            <!-- branding zone: chest -->
-            <rect class="zone" data-zone="suitChest" x="128" y="92" width="44" height="26" rx="3"/>
+          <svg class="kitart suitart" viewBox="31 31 832 1938" aria-label="Race suit branding zones">
+            <!-- Hitech v9 suit (front), traced from the SCD preview; livery shown as outlines -->
+            <path class="k-body" d="M362,48 353,54 346,71 329,89 182,143 174,152 151,201 117,294 84,430 69,524 58,546 50,579 50,624 54,659 45,821 47,863 51,875 63,887 71,911 78,920 93,926 124,925 146,914 155,890 167,875 173,859 173,797 183,736 178,689 190,658 196,588 206,545 213,482 217,478 223,481 230,507 241,765 240,805 230,880 179,1468 168,1560 168,1624 163,1700 166,1875 173,1893 188,1904 192,1911 198,1941 210,1950 228,1954 257,1954 282,1947 289,1939 294,1916 321,1902 334,1884 343,1826 344,1754 353,1629 370,1505 387,1337 401,1260 430,1161 439,1066 445,1058 449,1064 457,1154 486,1254 505,1369 519,1516 536,1638 544,1750 545,1824 551,1874 558,1892 567,1902 595,1916 597,1931 604,1945 631,1954 668,1953 683,1948 691,1941 697,1910 716,1891 722,1876 725,1721 720,1558 710,1477 662,922 646,778 663,494 670,477 676,475 680,482 687,546 697,589 703,659 715,691 710,738 720,798 720,859 727,877 738,890 747,914 765,924 799,926 815,920 822,911 830,887 841,876 846,862 847,797 838,647 842,623 841,573 835,549 824,525 808,426 781,312 752,225 720,147 564,89 546,70 538,53 530,48 504,45Z"/>
+            <path class="k-dark" d="M695,1906 628,1914 596,1913 597,1933 600,1942 604,1946 622,1953 662,1954 675,1952 686,1947 693,1940Z"/>
+            <path class="k-dark" d="M194,1906 196,1940 211,1951 227,1954 260,1954 280,1949 289,1942 293,1927 293,1912 260,1914Z"/>
+            <path class="k-dark" d="M733,868 734,885 743,902 746,914 752,919 768,925 801,926 814,922 821,915 828,892 834,883 834,871 828,864 806,857 754,857 738,863Z"/>
+            <path class="k-dark" d="M61,868 60,884 65,892 72,915 79,922 92,926 119,926 143,918 148,913 150,902 160,884 160,868 155,863 138,857 88,857 69,862Z"/>
+            <path class="k-dark" d="M636,119 640,252 664,252 674,262 686,262 712,172 725,171 725,142 711,142 648,119Z"/>
+            <path class="k-dark" d="M259,119 246,119 182,143 169,143 169,168 182,168 184,171 202,241 202,249 206,258 218,258 229,247 253,247 253,202Z"/>
+            <path class="k-dark" d="M329,88 331,105 346,125 362,140 375,149 391,156 424,163 486,161 507,154 536,135 564,101 564,88 544,66 539,53 535,49 506,45 420,45 358,48 352,54 351,63Z"/>
+            <path class="k-line" d="M682,1643 672,1671 668,1672 660,1668 664,1694 657,1709 655,1730 658,1711 661,1706 664,1706 665,1716 660,1734 660,1748 663,1754 669,1743 673,1708 695,1688 679,1677Z"/>
+            <path class="k-line" d="M193,1618 191,1621 193,1633 205,1662 195,1693 215,1694 228,1726 224,1695 236,1693 220,1673 219,1655 211,1636 217,1655 216,1661 210,1658 202,1629Z"/>
+            <path class="k-line" d="M190,1609 199,1611 218,1630 226,1647 229,1669 251,1698 250,1701 234,1702 242,1777 238,1775 209,1702 184,1700 195,1666 183,1631 183,1616Z"/>
+            <path class="k-line" d="M695,1591 688,1673 707,1684 709,1688 682,1712 675,1754 669,1762 659,1763 652,1754 646,1733 647,1712 655,1691 649,1656 654,1655 666,1661 691,1594Z"/>
+            <path class="k-line" d="M675,1301 630,1286 608,1286 566,1305 505,1344 523,1511 559,1513 627,1503 661,1490 682,1474Z"/>
+            <path class="k-line" d="M212,1301 205,1474 224,1489 260,1503 314,1512 348,1513 364,1511 382,1344 335,1313 283,1287 275,1285 257,1286Z"/>
+            <path class="k-line" d="M441,1010 428,1027 417,1050 403,1102 398,1154 398,1206 402,1248 429,1151 437,1059 441,1037Z"/>
+            <path class="k-line" d="M481,814 447,815 447,970 481,956Z"/>
+            <path class="k-line" d="M486,814 486,960 447,976 447,1003 456,1012 467,1029 484,1073 493,1127 494,1175 490,1174 488,1120 479,1072 461,1028 447,1009 447,1035 452,1062 459,1148 487,1250 490,1187 495,1187 491,1260 505,1339 560,1303 605,1282 627,1281 637,1283 680,1299 687,1475 685,1478 660,1496 629,1507 564,1517 524,1515 540,1632 549,1763 550,1832 558,1881 565,1894 572,1900 599,1910 638,1912 666,1909 701,1898 712,1889 717,1877 720,1797 720,1693 716,1638 716,1565 706,1483 692,1309 669,1189 642,993 630,866 627,807Z"/>
+            <path class="k-line" d="M442,815 261,808 253,924 243,1019 223,1164 196,1308 183,1474 172,1567 172,1635 168,1688 170,1872 173,1884 181,1894 195,1902 216,1908 250,1912 285,1911 314,1901 323,1894 330,1881 338,1833 339,1759 349,1622 364,1515 324,1517 258,1507 227,1496 202,1478 200,1460 207,1299 221,1292 254,1282 282,1282 329,1304 383,1339 398,1255 394,1211 394,1150 400,1093 406,1068 418,1036 431,1014 441,1003Z"/>
+            <path class="k-line" d="M752,595 705,635 707,657 719,686 714,734 720,760 724,800 721,801 719,833 722,834 725,861 731,874 735,864 749,857 783,854 800,855 828,863 834,869 835,876 839,870 843,852 843,809 834,646Z"/>
+            <path class="k-line" d="M140,595 59,646 50,801 50,854 53,868 58,876 60,868 65,863 86,856 140,856 157,863 162,869 162,874 168,860 170,834 174,833 170,787 179,731 174,702 174,686 185,660 188,636Z"/>
+            <path class="k-line" d="M822,533 755,592 835,641 840,613 839,579 833,552 825,534Z"/>
+            <path class="k-line" d="M68,532 57,558 52,587 52,615 57,641 137,592Z"/>
+            <path class="k-line" d="M678,301 667,369 668,413 675,447 674,361Z"/>
+            <path class="k-line" d="M645,233 627,339 625,396 630,431 638,458 647,478 660,494 674,459 664,421 662,372 667,332 680,269Z"/>
+            <path class="k-line" d="M249,229 213,265 229,370 227,422 217,459 232,495 244,478 255,453 263,422 266,398 265,348Z"/>
+            <path class="k-line" d="M719,156 684,270 678,365 679,454 682,459 693,553 702,591 704,630 820,529 804,429 784,342 770,293 773,290 741,200 736,198Z"/>
+            <path class="k-line" d="M179,154 157,200 152,202 125,273 112,318 115,319 89,428 72,529 188,630 191,590 202,540 213,451 213,411 216,410 218,416 217,445 223,415 224,365 214,302 218,371 218,408 215,409 207,264 198,233 198,201 190,200Z"/>
+            <path class="k-line" d="M676,144 679,145 681,166 694,171 694,174 682,189 683,218 680,222 674,220 672,209 668,208 668,179 663,167 664,162 672,162Z"/>
+            <path class="k-line" d="M676,134 671,160 659,161 666,178 665,203 672,220 680,224 685,221 687,214 685,211 684,189 692,178 698,174 699,170 682,164 680,135Z"/>
+            <path class="k-line" d="M401,113 401,150 498,150 498,113Z"/>
+            <path class="k-line" d="M262,119 253,218 271,373 268,420 257,460 263,521 266,591 266,704 262,801 442,809 443,788 447,789 447,809 481,808 482,788 486,789 487,808 626,801 622,712 622,586 626,509 632,454 623,419 620,373 627,307 641,233 639,227 634,120 567,96 554,117 534,138 517,150 486,162 485,759 481,758 481,163 447,165 447,758 443,759 442,165 408,162 375,150 359,139 343,123 329,104 326,96Z"/>
+            <path class="k-line" d="M256,467 252,467 244,483 231,499 242,793 221,988 196,1282 200,1282 231,1096 248,954 258,836 264,703 264,592Z"/>
+            <path class="k-line" d="M633,462 624,592 624,711 632,865 644,992 661,1124 689,1286 693,1286 662,935 645,784 648,688 661,499 651,489 637,462Z"/>
+            <path class="k-line" d="M684,1633 685,1640 681,1676 696,1685 698,1688 676,1708 670,1748 667,1754 663,1757 659,1753 657,1743 663,1708 660,1713 660,1723 655,1735 653,1734 652,1729 654,1711 661,1694 657,1666 659,1665 670,1670Z"/>
+            <path class="k-line" d="M694,1593 668,1663 666,1664 651,1657 657,1692 650,1709 648,1730 655,1755 660,1761 666,1761 669,1759 674,1750 677,1737 679,1712 706,1687 686,1674Z"/>
+            <path class="k-line" d="M748,816 748,819 736,828 729,830 719,829 721,826 725,827 736,824 730,823 742,820 745,817 739,816 724,820 721,818 722,815 727,816 737,813 744,813Z"/>
+            <path class="k-line" d="M172,804 168,806 169,814 157,820 168,818 170,823 173,823 169,829 167,822 145,826 141,825 165,813 166,801Z"/>
+            <path class="k-line" d="M310,776 304,781 300,780 305,776Z"/>
+            <path class="k-line" d="M349,762 333,764 331,758 319,768 314,767 302,772 300,774 310,770 314,771 304,775 303,777 302,776 295,779 292,783 295,785 316,776 333,781 333,769 336,766 337,767Z"/>
+            <path class="k-line" d="M377,754 369,754 364,756 360,755 370,756 337,771 338,785 336,787 339,786 338,774 340,772Z"/>
+            <path class="k-line" d="M350,758 338,758 336,756 335,749 333,749 318,762 309,763 306,766 304,765 296,770 289,777 286,785 292,790 300,789 301,787 303,788 306,785 308,786 318,781 334,786 317,780 310,785 308,784 304,786 303,788 293,789 290,788 287,783 299,768 300,769 309,764 320,762 334,750 336,760Z"/>
+            <path class="k-line" transform="translate(892 0) scale(-1 1)" d="M676,144 679,145 681,166 694,171 694,174 682,189 683,218 680,222 674,220 672,209 668,208 668,179 663,167 664,162 672,162Z"/>
+            <path class="k-line" transform="translate(892 0) scale(-1 1)" d="M676,134 671,160 659,161 666,178 665,203 672,220 680,224 685,221 687,214 685,211 684,189 692,178 698,174 699,170 682,164 680,135Z"/>
+            <text class="k-txt" x="300" y="240" font-style="italic" font-size="34" font-weight="800">Hitech</text>
+            <text class="k-txt" x="535" y="232" font-size="34" font-weight="800">Wera</text>
+            <rect class="k-line" x="504" y="279" width="108" height="32" rx="2"/><text class="k-txt" x="558" y="303" font-size="22" font-weight="800" text-anchor="middle">PIRELLI</text>
+            <text class="k-txt" x="558" y="342" font-size="17" letter-spacing="2.2" text-anchor="middle">SUPERCAR DRIVER</text>
+            <text class="k-txt" x="452" y="136" font-size="15" font-weight="800" text-anchor="middle">F4</text>
+            <text class="k-txt" x="451" y="779" font-size="17" font-weight="800">ARCHIE OWEN</text><rect class="k-line" x="401" y="763" width="40" height="22"/>
+            <g transform="translate(155 296) rotate(8)"><text class="k-txt" x="0" y="0" font-size="11" letter-spacing="1.1" text-anchor="middle">SUPERCAR DRIVER</text></g>
+            <text class="k-txt" transform="translate(155 270) rotate(8)" font-size="24" font-weight="800" text-anchor="middle">Wera</text>
+            <text class="k-txt" transform="translate(155 222) rotate(8)" font-size="17" font-style="italic" font-weight="800" text-anchor="middle">H</text>
+            <text class="k-txt" transform="translate(738 222) rotate(-8)" font-size="17" font-style="italic" font-weight="800" text-anchor="middle">H</text>
+            <text class="k-txt" transform="translate(738 270) rotate(-8)" font-size="24" font-weight="800" text-anchor="middle">Wera</text>
+            <!-- branding zones -->
+            <g transform="translate(733 305) rotate(-8)"><rect class="zone" data-zone="suitSleeveUpper" x="-33" y="-10" width="66" height="20" rx="2"/></g>
+            <g transform="translate(782 700) rotate(-2)"><rect class="zone" data-zone="suitSleeveLower" x="-33" y="-10" width="66" height="20" rx="2"/></g>
+            <rect class="zone" data-zone="suitChest" x="304" y="268" width="104" height="34" rx="3"/>
           </svg>
           <figcaption>Race suit</figcaption>
         </figure>
       </div>
-      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. Exact positions are agreed with Hitech. The helmet&rsquo;s title sponsor band, above the 40, is for the main sponsor only.</p>
+      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. Exact positions are agreed with Hitech. The helmet&rsquo;s title sponsor band, above the 40, is for the main sponsor only. The sleeve logos sit on the opposite arm to Supercar Driver&rsquo;s.</p>
     </div>
   </div>
 </section>
@@ -932,6 +979,11 @@ let partnerChoice = "carNose";
 const hOptions = document.getElementById("helmet-options");
 const hTitle = document.getElementById("opt-helmet-title");
 let helmetTitle = true;
+/* Suit sleeve logos: the arm opposite Supercar Driver's sleeve logo, laid out the same way. */
+const sOptions = document.getElementById("suit-options");
+const sSleeve = document.getElementById("opt-suit-sleeve");
+let suitSleeve = true;
+sSleeve.addEventListener("click", () => { suitSleeve = !suitSleeve; show(); });
 hTitle.addEventListener("click", () => { helmetTitle = !helmetTitle; show(); });
 /* Positions taken by championship sponsors in each series (the logo can't go there). */
 const CHAMP_RESERVED = {};
@@ -949,8 +1001,10 @@ function show() {
   choices.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.choice === carChoice)));
   pChoices.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pchoice === partnerChoice)));
   hOptions.hidden = tier !== "principal";
+  sOptions.hidden = tier !== "principal";
+  sSleeve.setAttribute("aria-pressed", String(suitSleeve));
   hTitle.setAttribute("aria-pressed", String(helmetTitle));
-  const on = [suitChoice, ...(tier === "principal" ? [...ZONES.principal, carChoice, ...(helmetTitle ? ["helmetTitle"] : [])]
+  const on = [suitChoice, ...(tier === "principal" ? [...ZONES.principal, carChoice, ...(helmetTitle ? ["helmetTitle"] : []), ...(suitSleeve ? ["suitSleeveUpper", "suitSleeveLower"] : [])]
            : tier === "partner" ? [...ZONES.partner, partnerChoice] : ZONES[tier])];
   document.querySelectorAll(".zone").forEach(z => z.classList.toggle("on", on.includes(z.dataset.zone)));
 }
