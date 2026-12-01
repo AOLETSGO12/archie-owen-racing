@@ -142,30 +142,13 @@ td.res.win { color: var(--red-hi); }
 .zone.on { opacity: 1; }
 .zone.on { fill: var(--red); stroke: var(--fg); stroke-dasharray: none; }
 .carwrap { position: relative; }
-.helmwrap { position: relative; }
-.helmwrap img { display: block; width: 100%; height: auto; aspect-ratio: 1667 / 1354; border-radius: 12px; background: #fff; }
-.helmwrap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.helmwrap .zone { stroke-width: 3; }
-.helmsheet { position: relative; margin-top: 20px; border-radius: 14px; overflow: hidden; background: #fff; }
-.helmsheet img { display: block; width: 100%; height: auto; aspect-ratio: 2339 / 1500; }
-.helmsheet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hz polygon { fill: rgba(11,11,14,.38); stroke: #fff; stroke-width: 3; stroke-dasharray: 10 7; transition: fill .2s, opacity .2s; }
-.hz text { fill: #fff; font-family: var(--display); font-weight: 800; letter-spacing: .06em; text-anchor: middle; opacity: .8; }
-.hz.title polygon { stroke: #f5c518; stroke-dasharray: none; stroke-width: 4; }
-.hz.on polygon { fill: rgba(11,11,14,.72); stroke-dasharray: none; stroke-width: 5; }
-.hz.on text { opacity: 1; }
-.hn circle { fill: var(--red); stroke: #fff; stroke-width: 3; }
-.hn.title circle { fill: #f5c518; }
-.hn text { fill: #fff; font: 800 22px var(--display); text-anchor: middle; }
-.hn.title text { fill: #0b0b0e; }
-.hz-desc i { background: #f5c518; }
-
 .figs figure.kit { align-self: end; justify-self: center; width: min(100%, 360px); }
 .kitart { display: block; width: 100%; height: auto; }
 .kitart * { vector-effect: non-scaling-stroke; }
 .k-body { fill: #2a2a33; stroke: #cdcdd7; stroke-width: 2.5; stroke-linejoin: round; }
 .k-panel { fill: #3a3a45; stroke: #cdcdd7; stroke-width: 2; }
 .k-dark { fill: #17171c; stroke: #cdcdd7; stroke-width: 2; }
+.kitart .k-line { stroke-width: 1.4; }
 .k-roll { fill: #0b0b0e; stroke: #cdcdd7; stroke-width: 2.5; }
 .k-visor { fill: #121216; stroke: #cdcdd7; stroke-width: 2.5; }
 .k-line { fill: none; stroke: #8e8e9c; stroke-width: 1.6; stroke-linecap: round; }
@@ -793,34 +776,6 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
       </form>
     </div>
     <p class="note">Every logo position is agreed with Hitech and the championship before it goes on the car.</p>
-    <h3 class="d" id="helmet" style="margin-top:72px">Helmet sponsor strips</h3>
-    <div class="placer helmet-placer">
-      <div class="options hz-options" role="group" aria-label="Helmet position">
-        <span>Helmet position:</span>
-        <button type="button" aria-pressed="true" data-hz="title">1 &middot; Title sponsor band (main sponsor only)</button>
-        <button type="button" aria-pressed="false" data-hz="visor">2 &middot; Visor strip</button>
-        <button type="button" aria-pressed="false" data-hz="chin">3 &middot; Chin</button>
-        <button type="button" aria-pressed="false" data-hz="rear">4 &middot; Rear</button>
-      </div>
-      <div class="helmsheet">
-        <img src="images/helmet-views.jpg" width="2339" height="1500" alt="Archie Owen&rsquo;s Arai GP7 helmet design from the left, front, right, rear and top, with the sponsor positions marked" loading="lazy" decoding="async">
-        <svg viewBox="0 0 2339 1500" aria-hidden="true">
-              <g class="hz title" data-hzone="title"><polygon points="355,216 655,196 655,252 355,277"/><text x="505" y="246" font-size="30">YOUR BRAND</text></g>
-              <g class="hn title" data-hzone="title"><circle cx="373" cy="170" r="18"/><text x="373" y="178">1</text></g>
-              <g class="hz title" data-hzone="title"><polygon points="1713,205 2029,225 2029,279 1713,260"/><text x="1871" y="253" font-size="30">YOUR BRAND</text></g>
-              <g class="hn title" data-hzone="title"><circle cx="1731" cy="179" r="18"/><text x="1731" y="187">1</text></g>
-              <g class="hz" data-hzone="visor"><polygon points="972,354 1063,325 1179,313 1299,325 1389,354 1389,380 1299,354 1179,344 1063,354 972,380"/><text x="1180" y="355" font-size="20">YOUR LOGO</text></g>
-              <g class="hn" data-hzone="visor"><circle cx="990" cy="287" r="18"/><text x="990" y="295">2</text></g>
-              <g class="hz" data-hzone="chin"><polygon points="1035,574 1325,574 1306,618 1180,632 1054,618"/><text x="1180" y="610" font-size="20">YOUR LOGO</text></g>
-              <g class="hn" data-hzone="chin"><circle cx="1053" cy="660" r="18"/><text x="1053" y="668">3</text></g>
-              <g class="hz" data-hzone="rear"><polygon points="650,1119 846,1119 823,1175 672,1175"/><text x="748" y="1154" font-size="20">YOUR LOGO</text></g>
-              <g class="hn" data-hzone="rear"><circle cx="668" cy="1093" r="18"/><text x="668" y="1101">4</text></g>
-        </svg>
-      </div>
-      <p class="key hz-desc"><i></i><strong id="hz-name">Title sponsor band</strong> <span id="hz-text"></span></p>
-      <div class="tier-actions"><button class="btn" type="button" id="hz-ask" data-package="Helmet &ndash; Title sponsor band">Ask about this position</button></div>
-    </div>
-    <p class="note">Shown on Archie&rsquo;s real helmet design by Spindrift. Logo sizes are agreed before the artwork goes to the painter.</p>
     <h3 class="d" style="margin-top:72px">Where your brand goes</h3>
     <div class="placer">
       <div class="tabs" role="tablist" aria-label="Sponsorship package">
@@ -839,6 +794,10 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         <span>Main car logo:</span>
         <button id="opt-side" type="button" aria-pressed="true" data-choice="carSide">Sidepods</button>
         <button id="opt-cover" type="button" aria-pressed="false" data-choice="carCover">Engine cover</button>
+      </div>
+      <div class="options" id="helmet-options">
+        <span>Helmet:</span>
+        <button id="opt-helmet-title" type="button" aria-pressed="true">Title sponsor band (main sponsor only)</button>
       </div>
       <div class="options" id="partner-options" hidden>
         <span>Car logo position:</span>
@@ -862,12 +821,32 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
           <figcaption>Car</figcaption>
         </figure>
         <figure class="kit">
-          <div class="helmwrap">
-            <img src="images/helmet-right.jpg" width="834" height="677" alt="Archie&rsquo;s Arai GP7 helmet, right side, in his real Spindrift design" decoding="async" loading="lazy">
-            <svg viewBox="0 0 1667 1354" aria-label="Helmet branding zones">
-              <circle class="zone" data-zone="helmetBadge" cx="1417" cy="1083" r="52"/>
-            </svg>
-          </div>
+          <svg class="kitart" viewBox="30 30 1600 1250" aria-label="Helmet branding zones">
+            <!-- Arai GP7, right side, traced from Archie's Spindrift helmet design; livery shown as outlines -->
+            <path class="k-body" d="M133,341 130,365 138,406 105,471 86,529 71,598 62,622 57,669 57,776 60,794 67,803 67,825 63,837 70,852 80,908 93,955 122,1031 153,1088 169,1094 185,1112 198,1118 190,1123 167,1122 167,1135 210,1195 214,1211 237,1232 257,1236 265,1254 263,1260 1588,1259 1597,1242 1594,1232 1539,1229 1486,1218 1490,1215 1598,1215 1611,1190 1610,1184 1599,1183 1596,1177 1606,1175 1610,1170 1612,1114 1621,1032 1621,952 1617,929 1602,900 1590,853 1582,846 1560,841 1577,834 1578,820 1413,446 1407,441 1387,440 1330,345 1253,253 1203,208 1161,177 1104,143 1044,116 982,96 912,83 904,76 892,79 861,77 857,74 871,71 874,65 867,58 849,51 807,60 784,73 773,73 768,67 760,66 744,72 706,73 643,81 527,111 408,161 319,214 268,256 250,258Z"/>
+            <path class="k-roll" d="M171 1140 C500 1150 700 1165 863 1172 C1100 1185 1400 1205 1596 1221 L1600 1262 L210 1262 Z"/>
+            <path class="k-line" d="M1605,1145 1617,1003 1612,933 1599,924 1533,914 1519,901 1497,862 1462,866 1447,873 1546,1003 1541,1006 213,912 288,931 314,947 471,1147 856,1168 718,994 693,979 590,958 580,952 583,949 1507,1015 1514,1019 1404,1024 1400,1030 1465,1113 1491,1135 1526,1149 1594,1166 1600,1162Z"/>
+            <path class="k-line" d="M1514,861 1525,892 1538,906 1556,913 1602,914 1585,901 1563,899 1555,894 1551,877 1556,870 1583,870 1563,859 1561,848 1548,842 1543,853Z"/>
+            <path class="k-line" d="M97,853 223,866 288,774 162,761Z"/>
+            <path class="k-line" d="M451,570 395,645 391,658 443,661Z"/>
+            <path class="k-line" d="M464,534 466,554 453,682 441,685 365,677 369,663Z"/>
+            <path class="k-line" d="M352,502 344,503 268,608 260,626 245,640 233,659 235,664 311,672 327,670Z"/>
+            <path class="k-line" d="M717,428 685,451 668,487 637,816 637,847 643,866 664,894 696,910 882,928 917,923 939,910 958,886 965,867 966,837 865,792 859,792 856,811 844,823 762,815 754,803 760,716 741,693 724,662 719,643 719,607 738,567 753,553 775,542 788,528 808,529 839,520 842,532 869,535 883,545 989,536 997,526 993,490 972,459 938,441 756,423Z"/>
+            <path class="k-line" d="M424,393 365,471 355,502 335,668 339,674 355,676 357,682 297,770 440,786 443,798 436,885 543,896 548,889 558,776 607,706 605,700 566,693 592,413 583,407Z"/>
+            <path class="k-line" d="M395,350 400,359 480,364 497,369 572,372 581,376 792,393 801,397 839,397 852,402 879,401 1093,424 1153,421Z"/>
+            <path class="k-line" d="M64,778 68,781 141,660 153,647 171,640 215,644 233,640 242,620 255,609 350,475 363,448 365,425 369,423 377,436 417,382 593,397 603,402 579,663 583,676 639,678 660,474 673,449 689,432 721,415 756,412 943,431 972,445 997,473 1007,499 1010,532 1072,525 1084,521 1084,517 1016,426 1004,420 405,365 383,371 384,384 377,409 370,414 368,407 379,369 375,362 253,353 200,344 151,343 137,353 134,361 141,408 168,485 202,563 197,563 181,526 176,525 164,535 111,606 96,616 72,617 67,621 62,683Z"/>
+            <path class="k-line" d="M165,330 170,336 189,340 381,354 377,347 343,344 319,335 295,313 260,268 252,269Z"/>
+            <path class="k-line" d="M1327,459 1318,433 1287,376 1223,290 1155,227 1087,183 1083,185 1094,210 1088,234 1055,277 1035,286 1017,281 1040,272 1053,256 1049,252 558,207 523,211 500,203 415,194 361,195 311,230 313,239 358,305 389,324 399,336 415,341 1236,418 1253,424 1246,428 1102,435 1104,444 1153,504Z"/>
+            <path class="k-line" d="M419,164 425,170 513,176 526,168 545,175 550,166 568,164 584,168 588,162 601,161 621,167 611,181 624,187 868,207 878,203 914,213 1070,226 1079,223 1080,206 1073,191 1051,174 1014,155 1006,157 1009,178 1004,182 1007,191 1003,194 907,170 898,181 880,182 867,175 868,162 859,156 891,154 987,167 989,150 985,147 960,147 943,155 872,145 773,145 789,128 838,131 871,122 960,139 968,137 956,126 982,131 1060,160 1114,189 1156,218 1193,249 1257,319 1299,381 1336,454 1346,456 1379,445 1355,396 1321,345 1276,289 1218,230 1123,161 1066,133 989,105 899,85 820,86 758,77 697,80 603,96 545,112 476,137Z"/>
+            <rect class="k-line" x="930" y="998" width="380" height="96" rx="14" stroke-dasharray="6 5"/>
+            <path class="k-visor" d="M1578,828 1416,456 1405,442 1387,446 1350,469 1342,468 1334,460 1312,471 1267,480 1215,496 1119,515 1123,527 1098,536 1081,538 1068,530 1058,543 1044,543 1038,536 1000,536 987,542 918,547 916,553 922,574 904,585 883,583 881,552 875,546 865,551 822,553 814,567 777,567 772,559 767,559 759,565 759,577 755,582 741,581 734,599 730,635 735,656 746,678 763,698 766,720 795,747 840,778 855,783 860,772 837,711 841,707 876,706 903,766 903,775 919,801 957,814 970,824 971,834 978,840 1105,885 1187,899 1265,895 1434,871 1434,856 1438,852 1492,846 1504,858 1506,842 1551,839 1571,835Z"/>
+            <path class="k-panel" d="M770 600 C770 560 800 548 840 552 L990 560 C1030 565 1040 600 1030 640 C1020 680 980 690 940 680 L880 668 C840 690 790 680 775 650 Z"/>
+            <circle class="k-dark" cx="822" cy="624" r="28"/><circle class="k-dark" cx="977" cy="611" r="28"/><circle class="k-panel" cx="985" cy="880" r="20"/>
+            <circle class="k-panel" cx="512" cy="1030" r="80"/><circle class="k-dark" cx="512" cy="1030" r="34"/>
+            <!-- branding zones -->
+            <path class="zone" data-zone="helmetTitle" d="M430 229 L1120 272 L1120 392 L430 350 Z"/>
+            <circle class="zone" data-zone="helmetBadge" cx="1417" cy="1083" r="52"/>
+          </svg>
           <figcaption>Helmet</figcaption>
         </figure>
         <figure class="kit">
@@ -894,7 +873,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
           <figcaption>Race suit</figcaption>
         </figure>
       </div>
-      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. Exact positions are agreed with Hitech.</p>
+      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. Exact positions are agreed with Hitech. The helmet&rsquo;s title sponsor band, above the 40, is for the main sponsor only.</p>
     </div>
   </div>
 </section>
@@ -919,8 +898,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
           <option>Saudi F4, rest of 2026</option>
           <option>FT4 Winter Series 2027</option>
           <option>F4 CEZ Championship 2027</option>
-          <option>Helmet &ndash; Title sponsor band</option>
-          <option>Helmet &ndash; Sponsor strip</option>
+          <option>Helmet &ndash; Title sponsor band (main sponsor)</option>
           <option>Not sure yet</option>
         </select>
       </label>
@@ -950,6 +928,11 @@ let carChoice = "carSide";
 const pOptions = document.getElementById("partner-options");
 const pChoices = pOptions.querySelectorAll("button");
 let partnerChoice = "carNose";
+/* Helmet title sponsor band: between the two white lines above the 40, main sponsor only. */
+const hOptions = document.getElementById("helmet-options");
+const hTitle = document.getElementById("opt-helmet-title");
+let helmetTitle = true;
+hTitle.addEventListener("click", () => { helmetTitle = !helmetTitle; show(); });
 /* Positions taken by championship sponsors in each series (the logo can't go there). */
 const CHAMP_RESERVED = {};
 const cChoices = document.querySelectorAll("#champ-options button");
@@ -965,7 +948,9 @@ function show() {
   choices.forEach(b => { b.disabled = reserved.includes(b.dataset.choice); });
   choices.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.choice === carChoice)));
   pChoices.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pchoice === partnerChoice)));
-  const on = [suitChoice, ...(tier === "principal" ? [...ZONES.principal, carChoice]
+  hOptions.hidden = tier !== "principal";
+  hTitle.setAttribute("aria-pressed", String(helmetTitle));
+  const on = [suitChoice, ...(tier === "principal" ? [...ZONES.principal, carChoice, ...(helmetTitle ? ["helmetTitle"] : [])]
            : tier === "partner" ? [...ZONES.partner, partnerChoice] : ZONES[tier])];
   document.querySelectorAll(".zone").forEach(z => z.classList.toggle("on", on.includes(z.dataset.zone)));
 }
@@ -974,25 +959,6 @@ choices.forEach(b => b.addEventListener("click", () => { carChoice = b.dataset.c
 pChoices.forEach(b => b.addEventListener("click", () => { partnerChoice = b.dataset.pchoice; show(); }));
 cChoices.forEach(b => b.addEventListener("click", () => { champ = b.dataset.champ; show(); }));
 show();
-
-/* ---------- helmet sponsor positions ---------- */
-const HZ = {
-  title: ["Title sponsor band", "Both sides of the helmet, in the band between the two white lines above the 40. Reserved exclusively for Archie\u2019s main sponsor. Price on request.", "Helmet \u2013 Title sponsor band"],
-  visor: ["Visor strip", "Across the top of the visor, facing forward.", "Helmet \u2013 Sponsor strip"],
-  chin: ["Chin", "Front of the chin bar, below the visor.", "Helmet \u2013 Sponsor strip"],
-  rear: ["Rear", "Back of the helmet, under the OWEN spoiler.", "Helmet \u2013 Sponsor strip"],
-};
-const hzButtons = document.querySelectorAll("[data-hz]");
-function showHz(k) {
-  hzButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hz === k)));
-  document.querySelectorAll(".helmsheet .hz").forEach(g => g.classList.toggle("on", g.dataset.hzone === k));
-  document.getElementById("hz-name").textContent = HZ[k][0];
-  document.getElementById("hz-text").textContent = HZ[k][1];
-  document.getElementById("hz-ask").dataset.package = HZ[k][2];
-  document.querySelector(".hz-desc i").style.background = k === "title" ? "#f5c518" : "var(--red)";
-}
-hzButtons.forEach(b => b.addEventListener("click", () => showHz(b.dataset.hz)));
-showHz("title");
 
 document.querySelectorAll("[data-package]").forEach(b => b.addEventListener("click", () => {
   const sel = document.getElementById("f-package");
