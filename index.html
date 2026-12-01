@@ -142,6 +142,24 @@ td.res.win { color: var(--red-hi); }
 .zone.on { opacity: 1; }
 .zone.on { fill: var(--red); stroke: var(--fg); stroke-dasharray: none; }
 .carwrap { position: relative; }
+.helmwrap { position: relative; }
+.helmwrap img { display: block; width: 100%; height: auto; aspect-ratio: 1667 / 1354; border-radius: 12px; background: #fff; }
+.helmwrap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.helmwrap .zone { stroke-width: 3; }
+.helmsheet { position: relative; margin-top: 20px; border-radius: 14px; overflow: hidden; background: #fff; }
+.helmsheet img { display: block; width: 100%; height: auto; aspect-ratio: 2339 / 1500; }
+.helmsheet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hz polygon { fill: rgba(11,11,14,.38); stroke: #fff; stroke-width: 3; stroke-dasharray: 10 7; transition: fill .2s, opacity .2s; }
+.hz text { fill: #fff; font-family: var(--display); font-weight: 800; letter-spacing: .06em; text-anchor: middle; opacity: .8; }
+.hz.title polygon { stroke: #f5c518; stroke-dasharray: none; stroke-width: 4; }
+.hz.on polygon { fill: rgba(11,11,14,.72); stroke-dasharray: none; stroke-width: 5; }
+.hz.on text { opacity: 1; }
+.hn circle { fill: var(--red); stroke: #fff; stroke-width: 3; }
+.hn.title circle { fill: #f5c518; }
+.hn text { fill: #fff; font: 800 22px var(--display); text-anchor: middle; }
+.hn.title text { fill: #0b0b0e; }
+.hz-desc i { background: #f5c518; }
+
 .figs figure.kit { align-self: end; justify-self: center; width: min(100%, 360px); }
 .kitart { display: block; width: 100%; height: auto; }
 .kitart * { vector-effect: non-scaling-stroke; }
@@ -775,6 +793,34 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
       </form>
     </div>
     <p class="note">Every logo position is agreed with Hitech and the championship before it goes on the car.</p>
+    <h3 class="d" id="helmet" style="margin-top:72px">Helmet sponsor strips</h3>
+    <div class="placer helmet-placer">
+      <div class="options hz-options" role="group" aria-label="Helmet position">
+        <span>Helmet position:</span>
+        <button type="button" aria-pressed="true" data-hz="title">1 &middot; Title sponsor band (main sponsor only)</button>
+        <button type="button" aria-pressed="false" data-hz="visor">2 &middot; Visor strip</button>
+        <button type="button" aria-pressed="false" data-hz="chin">3 &middot; Chin</button>
+        <button type="button" aria-pressed="false" data-hz="rear">4 &middot; Rear</button>
+      </div>
+      <div class="helmsheet">
+        <img src="images/helmet-views.jpg" width="2339" height="1500" alt="Archie Owen&rsquo;s Arai GP7 helmet design from the left, front, right, rear and top, with the sponsor positions marked" loading="lazy" decoding="async">
+        <svg viewBox="0 0 2339 1500" aria-hidden="true">
+              <g class="hz title" data-hzone="title"><polygon points="355,216 655,196 655,252 355,277"/><text x="505" y="246" font-size="30">YOUR BRAND</text></g>
+              <g class="hn title" data-hzone="title"><circle cx="373" cy="170" r="18"/><text x="373" y="178">1</text></g>
+              <g class="hz title" data-hzone="title"><polygon points="1713,205 2029,225 2029,279 1713,260"/><text x="1871" y="253" font-size="30">YOUR BRAND</text></g>
+              <g class="hn title" data-hzone="title"><circle cx="1731" cy="179" r="18"/><text x="1731" y="187">1</text></g>
+              <g class="hz" data-hzone="visor"><polygon points="972,354 1063,325 1179,313 1299,325 1389,354 1389,380 1299,354 1179,344 1063,354 972,380"/><text x="1180" y="355" font-size="20">YOUR LOGO</text></g>
+              <g class="hn" data-hzone="visor"><circle cx="990" cy="287" r="18"/><text x="990" y="295">2</text></g>
+              <g class="hz" data-hzone="chin"><polygon points="1035,574 1325,574 1306,618 1180,632 1054,618"/><text x="1180" y="610" font-size="20">YOUR LOGO</text></g>
+              <g class="hn" data-hzone="chin"><circle cx="1053" cy="660" r="18"/><text x="1053" y="668">3</text></g>
+              <g class="hz" data-hzone="rear"><polygon points="650,1119 846,1119 823,1175 672,1175"/><text x="748" y="1154" font-size="20">YOUR LOGO</text></g>
+              <g class="hn" data-hzone="rear"><circle cx="668" cy="1093" r="18"/><text x="668" y="1101">4</text></g>
+        </svg>
+      </div>
+      <p class="key hz-desc"><i></i><strong id="hz-name">Title sponsor band</strong> <span id="hz-text"></span></p>
+      <div class="tier-actions"><button class="btn" type="button" id="hz-ask" data-package="Helmet &ndash; Title sponsor band">Ask about this position</button></div>
+    </div>
+    <p class="note">Shown on Archie&rsquo;s real helmet design by Spindrift. Logo sizes are agreed before the artwork goes to the painter.</p>
     <h3 class="d" style="margin-top:72px">Where your brand goes</h3>
     <div class="placer">
       <div class="tabs" role="tablist" aria-label="Sponsorship package">
@@ -816,35 +862,12 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
           <figcaption>Car</figcaption>
         </figure>
         <figure class="kit">
-          <svg class="kitart" viewBox="26 18 746 632" aria-label="Helmet branding zones">
-            <!-- Arai GP-7, side view facing right -->
-            <path class="k-body" d="M112 586 C95 575 85 552 76 532 C67 512 63 490 58 468 C53 446 50 421 48 398 C46 375 45 353 46 328 C47 303 48 276 54 250 C60 224 67 195 80 170 C93 145 110 120 130 102 C150 84 177 70 200 60 C223 50 245 45 270 40 C295 35 322 31 350 30 C378 29 412 29 440 33 C468 37 495 42 520 52 C545 62 570 75 590 90 C610 105 626 122 640 140 C654 158 664 178 672 195 C680 212 683 223 690 245 C697 267 704 300 712 328 C720 356 728 390 735 410 C742 430 752 432 756 450 C760 468 761 497 760 520 C759 543 756 573 752 590 C748 607 752 616 735 624 C718 632 682 635 650 638 C618 641 577 640 540 640 C503 640 470 640 430 636 C390 632 342 620 300 614 C258 608 211 603 180 598 C149 593 129 597 112 586 Z"/>
-            <!-- neck roll below the shell -->
-            <path class="k-roll" d="M86 524 C200 538 330 556 470 576 C580 588 680 590 754 582 C758 600 750 618 735 624 C650 638 540 640 430 636 C300 614 180 598 112 586 C100 568 92 548 86 524 Z"/>
-            <!-- top vents -->
-            <circle class="k-dark" cx="230" cy="80" r="5"/>
-            <circle class="k-dark" cx="322" cy="62" r="5"/>
-            <circle class="k-dark" cx="500" cy="86" r="5"/>
-            <!-- lower side panel and HANS post recess -->
-            <path class="k-line" d="M156 430 C210 404 270 420 330 456 C420 494 560 504 754 500"/>
-            <path class="k-panel" d="M164 430 C182 408 254 408 274 438 C290 470 274 506 232 510 C192 512 164 482 164 430 Z"/>
-            <circle class="k-panel" cx="216" cy="466" r="28"/>
-            <circle class="k-dark" cx="216" cy="466" r="11"/>
-            <!-- brow fin above the visor -->
-            <path class="k-panel" d="M332 256 L466 188 L476 198 L346 268 Z"/>
-            <!-- visor -->
-            <path class="k-visor" d="M322 290 C322 266 338 256 366 255 L690 245 L736 410 L544 420 C510 422 480 412 456 398 C398 366 324 330 322 290 Z"/>
-            <path class="k-line" d="M420 318 L702 300"/>
-            <!-- visor strip (zone sits on top) -->
-            <path class="k-panel" d="M366 255 L690 245 L699 280 L370 288 C350 286 338 276 334 266 Z"/>
-            <!-- visor pivots -->
-            <circle class="k-panel" cx="382" cy="312" r="11"/>
-            <circle class="k-panel" cx="456" cy="304" r="11"/>
-            <path class="k-dark" d="M520 430 C540 422 600 428 612 444 C618 464 590 476 560 474 C535 472 515 454 520 430 Z"/>
-            <circle class="k-panel" cx="565" cy="450" r="9"/>
-            <!-- branding zones -->
-            <circle class="zone" data-zone="helmetBadge" cx="180" cy="290" r="42"/>
-          </svg>
+          <div class="helmwrap">
+            <img src="images/helmet-right.jpg" width="834" height="677" alt="Archie&rsquo;s Arai GP7 helmet, right side, in his real Spindrift design" decoding="async" loading="lazy">
+            <svg viewBox="0 0 1667 1354" aria-label="Helmet branding zones">
+              <circle class="zone" data-zone="helmetBadge" cx="1417" cy="1083" r="52"/>
+            </svg>
+          </div>
           <figcaption>Helmet</figcaption>
         </figure>
         <figure class="kit">
@@ -896,6 +919,8 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
           <option>Saudi F4, rest of 2026</option>
           <option>FT4 Winter Series 2027</option>
           <option>F4 CEZ Championship 2027</option>
+          <option>Helmet &ndash; Title sponsor band</option>
+          <option>Helmet &ndash; Sponsor strip</option>
           <option>Not sure yet</option>
         </select>
       </label>
@@ -949,6 +974,25 @@ choices.forEach(b => b.addEventListener("click", () => { carChoice = b.dataset.c
 pChoices.forEach(b => b.addEventListener("click", () => { partnerChoice = b.dataset.pchoice; show(); }));
 cChoices.forEach(b => b.addEventListener("click", () => { champ = b.dataset.champ; show(); }));
 show();
+
+/* ---------- helmet sponsor positions ---------- */
+const HZ = {
+  title: ["Title sponsor band", "Both sides of the helmet, in the band between the two white lines above the 40. Reserved exclusively for Archie\u2019s main sponsor. Price on request.", "Helmet \u2013 Title sponsor band"],
+  visor: ["Visor strip", "Across the top of the visor, facing forward.", "Helmet \u2013 Sponsor strip"],
+  chin: ["Chin", "Front of the chin bar, below the visor.", "Helmet \u2013 Sponsor strip"],
+  rear: ["Rear", "Back of the helmet, under the OWEN spoiler.", "Helmet \u2013 Sponsor strip"],
+};
+const hzButtons = document.querySelectorAll("[data-hz]");
+function showHz(k) {
+  hzButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hz === k)));
+  document.querySelectorAll(".helmsheet .hz").forEach(g => g.classList.toggle("on", g.dataset.hzone === k));
+  document.getElementById("hz-name").textContent = HZ[k][0];
+  document.getElementById("hz-text").textContent = HZ[k][1];
+  document.getElementById("hz-ask").dataset.package = HZ[k][2];
+  document.querySelector(".hz-desc i").style.background = k === "title" ? "#f5c518" : "var(--red)";
+}
+hzButtons.forEach(b => b.addEventListener("click", () => showHz(b.dataset.hz)));
+showHz("title");
 
 document.querySelectorAll("[data-package]").forEach(b => b.addEventListener("click", () => {
   const sel = document.getElementById("f-package");
