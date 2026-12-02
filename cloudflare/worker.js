@@ -51,7 +51,7 @@ const getJSON = async (env, key) => (await env.SPONSORSHIP.get(key, { type: "jso
 
 // The public site can be served from another host (GitHub Pages on archieowenracing.com), which calls
 // these endpoints cross-origin, so allow the site's own origins.
-const ALLOWED_ORIGINS = ["https://archieowenracing.com", "https://www.archieowenracing.com", "https://archie-owen-racing.pages.dev", "https://aoletsgo12.github.io"];
+const ALLOWED_ORIGINS = ["https://archieowenracing.com", "https://www.archieowenracing.com", "http://archieowenracing.com", "http://www.archieowenracing.com", "https://archie-owen-racing.pages.dev", "https://aoletsgo12.github.io"];
 const allowedOrigin = o => !!o && (ALLOWED_ORIGINS.includes(o) || /^https:\/\/[a-z0-9-]+\.archie-owen-racing\.pages\.dev$/.test(o));
 function cors(req) {
   const o = req.headers.get("Origin");
