@@ -923,7 +923,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
   <div class="wrap pad">
     <h2>Start a conversation</h2>
     <p class="lede">Tell us a little about your business and we&rsquo;ll come back with a 2027 proposal. Commercial enquiries are handled by James Owen.</p>
-    <form class="enquiry" name="partnership-enquiry" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-website">
+    <form class="enquiry" name="partnership-enquiry" method="POST" action="https://archie-owen-racing.pages.dev/.netlify/functions/form" data-netlify="true" netlify-honeypot="company-website">
       <input type="hidden" name="form-name" value="partnership-enquiry">
       <p class="hp"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
       <label for="f-name">Your name<input id="f-name" name="name" required autocomplete="name"></label>
@@ -1058,7 +1058,7 @@ const PLACEMENTS = {
 /* Slots already sold, from the live list (Stripe webhook) plus the manual sold.json. */
 let SOLD = new Set();
 Promise.allSettled([
-  fetch("/.netlify/functions/availability", { cache: "no-store" }).then(r => r.ok ? r.json() : { sold: [] }),
+  fetch("https://archie-owen-racing.pages.dev/.netlify/functions/availability", { cache: "no-store" }).then(r => r.ok ? r.json() : { sold: [] }),
   fetch("/sold.json", { cache: "no-store" }).then(r => r.ok ? r.json() : { sold: [] }),
 ]).then(rs => {
   rs.forEach(r => r.status === "fulfilled" && (r.value.sold || []).forEach(x => SOLD.add(x)));
@@ -1118,7 +1118,7 @@ co.addEventListener("submit", async e => {
   cPay.disabled = true; cPay.textContent = "Taking you to secure payment…";
   const data = new URLSearchParams(new FormData(co));
   data.set("placement", cPlace.options[cPlace.selectedIndex].text);
-  try { await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data.toString() }); } catch (err) {}
+  try { await fetch("https://archie-owen-racing.pages.dev/.netlify/functions/form?ajax=1", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data.toString() }); } catch (err) {}
   const chosen = PLACEMENTS[pkg()].options[Number(cPlace.value)];
   const ref = [cChamp.value, pkg(), chosen.slots.join("-"), Date.now().toString(36)].join("_");
   const url = new URL(link);

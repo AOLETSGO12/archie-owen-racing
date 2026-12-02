@@ -49,8 +49,70 @@ async function sendEmails(session, env) {
 
 const getJSON = async (env, key) => (await env.SPONSORSHIP.get(key, { type: "json" })) ?? [];
 
-async function availability(env) {
-  return Response.json({ sold: await getJSON(env, "sold") }, { headers: { "Cache-Control": "no-store" } });
+// The public site can be served from another host (GitHub Pages on archieowenracing.com), which calls
+// these endpoints cross-origin, so allow the site's own origins.
+const ALLOWED_ORIGINS = ["https://archieowenracing.com", "https://www.archieowenracing.com", "https://archie-owen-racing.pages.dev", "https://aoletsgo12.github.io"];
+const allowedOrigin = o => !!o && (ALLOWED_ORIGINS.includes(o) || /^https:\/\/[a-z0-9-]+\.archie-owen-racing\.pages\.dev$/.test(o));
+function cors(req) {
+  const o = req.headers.get("Origin");
+  return allowedOrigin(o) ? { "Access-Control-Allow-Origin": o, "Vary": "Origin" } : { "Vary": "Origin" };
+}
+
+async function availability(req, env) {
+  return Response.json({ sold: await getJSON(env, "sold") }, { headers: { "Cache-Control": "no-store", ...cors(req) } });
+}
+
+// Website forms (partnership enquiry, checkout details, sponsor logo upload). Netlify Forms are off,
+// so submissions are kept in KV (keys "form:<form-name>:<time>:<id>", uploaded logo at "<key>:file")
+// and, when the Zoho SMTP settings are present, emailed to the site inbox.
+const FORMS = ["partnership-enquiry", "sponsor-checkout", "sponsor-logo"];
+const MAX_FILE = 8 * 1024 * 1024;
+
+function siteOrigin(req) {
+  const o = req.headers.get("Origin");
+  if (allowedOrigin(o)) return o;
+  try { const r = new URL(req.headers.get("Referer")).origin; if (allowedOrigin(r)) return r; } catch {}
+  return "https://archieowenracing.com";
+}
+
+async function emailForm(env, name, fields, fileInfo, key) {
+  const user = env.ZOHO_SMTP_USER, pass = env.ZOHO_SMTP_PASS;
+  if (!(user && pass)) return "skipped: no SMTP settings";
+  const titles = { "partnership-enquiry": "New partnership enquiry", "sponsor-checkout": "Checkout started", "sponsor-logo": "Sponsor logo uploaded" };
+  const lines = Object.entries(fields).map(([k, v]) => `${k}: ${v}`);
+  if (fileInfo) lines.push("", `Logo file: ${fileInfo.filename} (${fileInfo.type || "unknown type"}, ${Math.round(fileInfo.size / 1024)} KB), saved in Cloudflare KV "archie-owen-racing-sponsorship" at key ${key}:file`);
+  const from = `"Archie Owen Racing website" <${user}>`;
+  const subject = `${titles[name]}${fields.company ? ": " + fields.company : fields.name ? ": " + fields.name : ""}`;
+  await smtpSession({ host: env.ZOHO_SMTP_HOST || "smtppro.zoho.uk", port: 465, user, pass }, send =>
+    send({ fromAddr: user, rcpt: user, message: buildMessage({ from, to: user, replyTo: fields.email || undefined, subject, text: lines.join("\n") }) }));
+  return "sent";
+}
+
+async function formSubmit(req, env, ctx) {
+  const ajax = new URL(req.url).searchParams.has("ajax");
+  const done = () => ajax ? new Response(null, { status: 204, headers: cors(req) })
+    : Response.redirect(siteOrigin(req) + "/thanks.html", 303);
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors(req), "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" } });
+  if (req.method !== "POST") return new Response("Method not allowed", { status: 405, headers: cors(req) });
+  let data;
+  try { data = await req.formData(); } catch { return new Response("Bad form data", { status: 400, headers: cors(req) }); }
+  const name = String(data.get("form-name") || "");
+  if (!FORMS.includes(name)) return new Response("Unknown form", { status: 400, headers: cors(req) });
+  if (data.get("company-website")) return done(); // honeypot: quietly drop bots
+  const fields = {}; let file = null;
+  for (const [k, v] of data.entries()) {
+    if (k === "form-name" || k === "company-website") continue;
+    if (typeof v === "string") fields[k] = v.slice(0, 5000);
+    else if (name === "sponsor-logo" && v && v.size) file = v;
+  }
+  if (file && file.size > MAX_FILE) return new Response("Logo file is over 8 MB. Please email it to archie@archieowenracing.com instead.", { status: 413, headers: cors(req) });
+  const at = new Date().toISOString();
+  const key = `form:${name}:${at}:${crypto.randomUUID().slice(0, 8)}`;
+  const fileInfo = file ? { filename: file.name, type: file.type, size: file.size } : null;
+  await env.SPONSORSHIP.put(key, JSON.stringify({ form: name, at, origin: req.headers.get("Origin"), fields, file: fileInfo }));
+  if (file) await env.SPONSORSHIP.put(key + ":file", await file.arrayBuffer(), { metadata: fileInfo });
+  ctx.waitUntil(emailForm(env, name, fields, fileInfo, key).then(r => console.log("form email:", r), err => console.error("form email failed:", err.message)));
+  return done();
 }
 
 async function stripeWebhook(req, env) {
@@ -84,10 +146,11 @@ async function stripeWebhook(req, env) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const { pathname } = new URL(req.url);
     const path = pathname.replace(/\/+$/, "");
-    if (path === "/.netlify/functions/availability") return availability(env);
+    if (path === "/.netlify/functions/availability") return availability(req, env);
+    if (path === "/.netlify/functions/form") return formSubmit(req, env, ctx);
     if (path === "/.netlify/functions/stripe-webhook") return stripeWebhook(req, env);
     return env.ASSETS.fetch(req);
   },
