@@ -682,7 +682,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
       </div>
       <ul>
         <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Large logo on the sidepods or engine cover (your choice, wherever the championship&rsquo;s own partners aren&rsquo;t placed)</li>
-        <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Logo on the chest of the race suit</li>
+        <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Large logo across the belly of the race suit</li>
         <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>An agreed number of branded videos and posts, plus photography you can use</li>
         <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Race hospitality and meet-and-greet for your guests, subject to team arrangements</li>
         <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>A company visit, Q&amp;A or simulator event for your staff</li>
@@ -722,7 +722,6 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         <p class="pitch">An entry-level way to back a young race winner.</p>
         <ul>
           <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Small badge on the chest of Archie&rsquo;s race suit</li>
-          <li><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Small badge on Archie&rsquo;s helmet</li>
         </ul>
         <div class="tier-actions"><a class="btn red" href="#buy" data-buy="supporter">Sponsor now</a><button class="btn" type="button" data-package="Supporter – British F4 2027">Ask a question</button></div>
       </article>
@@ -908,13 +907,17 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
             <!-- solid red livery panels, placed on Archie's marked boxes: viewer's left chest and viewer's right upper arm (angled, larger) -->
             <rect class="k-livery" x="299" y="305" width="126" height="51" rx="6"/>
             <g transform="translate(728 318) rotate(-10)"><rect class="k-livery" x="-35" y="-20" width="70" height="40" rx="5"/></g>
+            <!-- suitChest: small Supporter/Partner badge on the viewer's right chest, clear of the left livery panel -->
+            <rect class="zone" data-zone="suitChest" x="478" y="310" width="86" height="40" rx="5"/>
+            <!-- suitBelly: large Principal / main-sponsor logo across the stomach, above the cropped hem -->
+            <rect class="zone" data-zone="suitBelly" x="262" y="515" width="348" height="250" rx="12"/>
               <path class="k-body" fill="none" stroke-linecap="square" d="M224 950 L664 950"/>
             </g>
           </svg>
           <figcaption>Race suit</figcaption>
         </figure>
       </div>
-      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. Exact positions are agreed with Hitech. The helmet&rsquo;s title sponsor band, above the 40, is for the main sponsor only.</p>
+      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. The Supporter badge sits on the chest of the race suit. Exact positions are agreed with Hitech. The helmet&rsquo;s title sponsor band, above the 40, and the large logo across the belly of the race suit, are for the main sponsor only.</p>
     </div>
   </div>
 </section>
@@ -957,9 +960,9 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
 
 <script>
 const ZONES = {
-  supporter: ["helmetBadge"],
-  partner: [],
-  principal: [],
+  supporter: ["suitChest"],
+  partner: ["suitChest"],
+  principal: ["suitBelly"],
 };
 const tabs = document.querySelectorAll(".tabs button");
 const options = document.getElementById("principal-options");
@@ -973,7 +976,7 @@ let partnerChoice = "carNose";
 const hOptions = document.getElementById("helmet-options");
 const hTitle = document.getElementById("opt-helmet-title");
 let helmetTitle = true;
-/* No suit logo zones remain on the drawing. Suit options stay hidden; picker must not error. */
+/* Suit options stay hidden (chest and belly zones are fixed per package); picker must not error. */
 const sOptions = document.getElementById("suit-options");
 const sSleeve = document.getElementById("opt-suit-sleeve");
 let suitSleeve = true;
@@ -1051,9 +1054,8 @@ const PLACEMENTS = {
   partner: { includes: "Small logo on the car in the position you choose, plus a logo on the chest of Archie's race suit and partner content on his Instagram. Up to three Partners per championship, one per car position.",
     options: [["front of nose", "carnose"], ["behind front wheel", "carchassis"], ["lower sidepod", "carlowerpod"]].map(([c, ck]) =>
       ({ label: "Car: " + c + " · Suit: chest", slots: [ck] })) },
-  supporter: { includes: "Small badge on the side of Archie's helmet and a small badge on the chest of his race suit.",
-    options: [["left", "helmetleft"], ["right", "helmetright"]].map(([h, hk]) =>
-      ({ label: "Helmet: " + h + " side · Suit: chest", slots: [hk] })) },
+  supporter: { includes: "Small badge on the chest of Archie's race suit.",
+    options: [{ label: "Suit: chest", slots: [] }] },
 };
 /* Slots already sold, from the live list (Stripe webhook) plus the manual sold.json. */
 let SOLD = new Set();
