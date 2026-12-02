@@ -6,3 +6,7 @@ compatibility_date = "2025-09-01"
 [[kv_namespaces]]
 binding = "SPONSORSHIP"
 id = "3b77f04b8a4e4c2ba5c59fd9d934532c"
+
+[vars]
+# Zoho mailbox the worker sends from (password is the ZOHO_SMTP_PASS secret in Cloudflare).
+ZOHO_SMTP_USER = "archie@archieowenracing.com"

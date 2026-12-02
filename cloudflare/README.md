@@ -1,5 +1,13 @@
 # Cloudflare Pages hosting
 
+> **Since 2 Dec 2026 archieowenracing.com is meant to be served by GitHub Pages** (branch `gh-pages`, published
+> with `./github-pages/publish.sh`), because the domain can't move to Cloudflare nameservers until the
+> registrar transfer lock ends (~28 Dec 2026). GitHub Pages only serves static files, so the pages call this
+> Cloudflare worker by absolute URL (`https://archie-owen-racing.pages.dev/.netlify/functions/...`) for live
+> availability and form submissions, with CORS allowed for the site's origins. The Stripe webhook must point
+> at `https://archie-owen-racing.pages.dev/.netlify/functions/stripe-webhook`. After every merge to `main`,
+> run both the Cloudflare deploy below and `./github-pages/publish.sh`.
+
 Since 20 Nov 2026 the site is hosted on Cloudflare Pages (project `archie-owen-racing`,
 https://archie-owen-racing.pages.dev). The Netlify site is left in place, untouched, as a fallback.
 
@@ -15,6 +23,10 @@ https://archie-owen-racing.pages.dev). The Netlify site is left in place, untouc
   Netlify Functions, so nothing outside the site needs changing:
   - `GET /.netlify/functions/availability` returns `{ "sold": [...] }`
   - `POST /.netlify/functions/stripe-webhook` is the endpoint registered in Stripe
+  - `POST /.netlify/functions/form` takes the website forms (partnership enquiry, checkout details with
+    `?ajax=1`, sponsor logo upload up to 8 MB). Each submission is saved in KV as
+    `form:<form-name>:<time>:<id>` (an uploaded logo at `<key>:file`) and, if the Zoho SMTP settings are set,
+    emailed to the site inbox. The browser is then sent to `/thanks.html` on the site it came from.
   `_routes.json` limits the worker to `/.netlify/functions/*`; everything else is static.
 - **Storage:** Workers KV namespace `archie-owen-racing-sponsorship` (binding `SPONSORSHIP`)
   replaces the Netlify Blobs store `sponsorship`. Keys `sold` and `emailed` were copied over
@@ -25,5 +37,5 @@ https://archie-owen-racing.pages.dev). The Netlify site is left in place, untouc
   doesn't run on Workers. The email wording is shared in `netlify/functions/lib/welcome-content.mjs`.
 - **Headers:** `cloudflare/_headers` (images cached for a year, `sold.json` no-cache).
 - **Pretty URLs:** Cloudflare redirects `/terms.html` to `/terms` (308), like Netlify's pretty URLs.
-- **Forms:** the HTML forms still carry `data-netlify` attributes. Netlify Forms were already turned
-  off on the Netlify site, so they weren't collecting submissions there either.
+- **Forms:** the forms post to the worker's `/.netlify/functions/form` (see above). The leftover
+  `data-netlify` attributes do nothing; Netlify Forms are off.

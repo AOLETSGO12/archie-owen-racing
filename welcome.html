@@ -38,7 +38,7 @@ button, .btn { justify-self: start; display: inline-block; background: var(--red
 <div class="card">
 <h2 style="margin-top:0">Next: send us your logo</h2>
 <p>Upload your logo so we can send it to Hitech and the championship for approval. Vector files (SVG, EPS, AI or PDF) work best; a high-resolution PNG is fine too.</p>
-<form name="sponsor-logo" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-website" enctype="multipart/form-data">
+<form name="sponsor-logo" method="POST" action="https://archie-owen-racing.pages.dev/.netlify/functions/form" data-netlify="true" netlify-honeypot="company-website" enctype="multipart/form-data">
   <input type="hidden" name="form-name" value="sponsor-logo">
   <p class="hp"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
   <label for="l-company">Company<input id="l-company" name="company" required autocomplete="organization"></label>
