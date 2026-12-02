@@ -122,32 +122,40 @@ td.res.win { color: var(--red-hi); }
 .photo.helmet figcaption { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; padding: 80px 16px 16px; background: linear-gradient(to top, rgba(0,0,0,.95), rgba(0,0,0,.75) 50%, transparent); }
 .photo.helmet figcaption span { display: block; color: var(--red-hi); font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
 @media (max-width: 1000px) { .brandgrid { grid-template-columns: 1fr; } }
-.placer { margin-top: 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(244,244,246,.03); padding: 28px; }
+.placer { margin-top: 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(244,244,246,.03); padding: 12px 28px 4px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .tabs button { border: 0; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: rgba(244,244,246,.07); color: var(--muted); }
 .tabs button[aria-selected="true"] { background: var(--red); color: var(--fg); }
-.options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; color: var(--muted); }
 .options[hidden] { display: none; }
 .options button:disabled { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
 .opt-note { flex-basis: 100%; font-size: 13px; color: var(--faint); }
 .opt-note[hidden] { display: none; }
 .options button { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; background: transparent; color: var(--muted); }
 .options button[aria-pressed="true"] { border-color: var(--red); color: var(--fg); background: rgba(225,29,46,.18); }
-.figs { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px; align-items: end; margin-top: 32px; }
+.figs { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; align-items: start; margin-top: 4px; }
 .figs figure { margin: 0; min-width: 0; }
 .figs svg { display: block; width: 100%; max-width: 100%; }
 .figs .sm { max-width: 130px; margin: 0 auto; }
-.figs figcaption { margin-top: 8px; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--faint); text-align: center; }
+.figs figcaption { margin-top: 4px; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--faint); text-align: center; }
 .zone { fill: transparent; stroke: none; opacity: 0; transition: opacity .2s; }
 .zone.on { opacity: 1; }
 .zone.on { fill: var(--red); stroke: var(--fg); stroke-dasharray: none; }
 .carwrap { position: relative; }
-.figs figure.kit { align-self: end; justify-self: center; width: min(100%, 360px); }
+.figs figure.kit { align-self: start; justify-self: center; width: min(100%, 360px); }
 .kitart { display: block; width: 100%; height: auto; }
 .kitart * { vector-effect: non-scaling-stroke; }
 .k-body { fill: #2a2a33; stroke: #cdcdd7; stroke-width: 2.5; stroke-linejoin: round; }
 .k-panel { fill: #3a3a45; stroke: #cdcdd7; stroke-width: 2; }
 .k-dark { fill: #17171c; stroke: #cdcdd7; stroke-width: 2; }
+.kitart .k-line { stroke-width: 1.4; }
+.figs svg.suitart { max-width: 250px; margin: 0 auto; }
+.k-txt { fill: #8e8e9c; font-family: var(--display); }
+.suitart .slot, .suitart .slot rect { fill: none; stroke: #8e8e9c; stroke-width: 1.6; stroke-dasharray: 4 3; }
+.suitart .k-livery { fill: var(--red); stroke: #cdcdd7; stroke-width: 1.8; stroke-linejoin: round; }
+.suitart .a-star { fill: #8e8e9c; }
+.suitart .a-star-light { fill: #cdcdd7; }
+.suitart .k-stripe { fill: none; stroke: #8e8e9c; stroke-width: 1.8; }
 .k-roll { fill: #0b0b0e; stroke: #cdcdd7; stroke-width: 2.5; }
 .k-visor { fill: #121216; stroke: #cdcdd7; stroke-width: 2.5; }
 .k-line { fill: none; stroke: #8e8e9c; stroke-width: 1.6; stroke-linecap: round; }
@@ -173,7 +181,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; text-align: cen
 @media (max-width: 760px) {
   .stats { grid-template-columns: 1fr 1fr; }
   .two, .tiers { grid-template-columns: 1fr; }
-  .figs { grid-template-columns: 1fr 1fr; }
+  .figs { grid-template-columns: 1fr 1fr; gap: 16px; }
   .figs figure:first-child { grid-column: 1 / -1; }
   .pad { padding-block: 60px; }
   .placer { padding: 20px; }
@@ -794,6 +802,14 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         <button id="opt-side" type="button" aria-pressed="true" data-choice="carSide">Sidepods</button>
         <button id="opt-cover" type="button" aria-pressed="false" data-choice="carCover">Engine cover</button>
       </div>
+      <div class="options" id="helmet-options">
+        <span>Helmet:</span>
+        <button id="opt-helmet-title" type="button" aria-pressed="true">Title sponsor band (main sponsor only)</button>
+      </div>
+      <div class="options" id="suit-options">
+        <span>Suit:</span>
+        <button id="opt-suit-sleeve" type="button" aria-pressed="true">Upper-sleeve logo spot</button>
+      </div>
       <div class="options" id="partner-options" hidden>
         <span>Car logo position:</span>
         <button id="opt-nose" type="button" aria-pressed="true" data-pchoice="carNose">Front of nose</button>
@@ -806,72 +822,99 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
             <img src="images/car-side.png" alt="Side view of Archie's Tatuus F4 car" width="1400" height="296" decoding="async">
             <svg viewBox="0 0 1400 296" aria-label="Car branding zones" preserveAspectRatio="none">
               <!-- available to Archie's partners -->
-              <path class="zone" data-zone="carNose" d="M165 192 L255 160 L260 182 L172 214 Z"/>
-              <path class="zone" data-zone="carWheel" d="M430 176 L532 171 L534 196 L432 201 Z"/>
-              <path class="zone" data-zone="carPod" d="M880 229 L1050 224 L1052 246 L882 251 Z"/>
-              <path class="zone" data-zone="carSide" d="M852 160 L1060 148 L1080 215 L862 227 Z"/>
-              <path class="zone" data-zone="carCover" d="M895 35 L1205 92 L1150 128 L890 112 Z"/>
+              <path class="zone" data-zone="carNose" d="M170 200 L238 172 L243 192 L176 219 Z"/>
+              <path class="zone" data-zone="carWheel" d="M440 176 L528 172 L530 194 L443 198 Z"/>
+              <path class="zone" data-zone="carPod" d="M915 220 L1036 216 L1037 234 L917 238 Z"/>
+              <path class="zone" data-zone="carSide" d="M890 200 L918 132 L995 136 L1072 146 L1048 208 L980 210 Z"/>
+              <path class="zone" data-zone="carCover" d="M928 62 L1066 96 L1072 120 L932 94 Z"/>
             </svg>
           </div>
           <figcaption>Car</figcaption>
         </figure>
         <figure class="kit">
-          <svg class="kitart" viewBox="26 18 746 632" aria-label="Helmet branding zones">
-            <!-- Arai GP-7, side view facing right -->
-            <path class="k-body" d="M112 586 C95 575 85 552 76 532 C67 512 63 490 58 468 C53 446 50 421 48 398 C46 375 45 353 46 328 C47 303 48 276 54 250 C60 224 67 195 80 170 C93 145 110 120 130 102 C150 84 177 70 200 60 C223 50 245 45 270 40 C295 35 322 31 350 30 C378 29 412 29 440 33 C468 37 495 42 520 52 C545 62 570 75 590 90 C610 105 626 122 640 140 C654 158 664 178 672 195 C680 212 683 223 690 245 C697 267 704 300 712 328 C720 356 728 390 735 410 C742 430 752 432 756 450 C760 468 761 497 760 520 C759 543 756 573 752 590 C748 607 752 616 735 624 C718 632 682 635 650 638 C618 641 577 640 540 640 C503 640 470 640 430 636 C390 632 342 620 300 614 C258 608 211 603 180 598 C149 593 129 597 112 586 Z"/>
-            <!-- neck roll below the shell -->
-            <path class="k-roll" d="M86 524 C200 538 330 556 470 576 C580 588 680 590 754 582 C758 600 750 618 735 624 C650 638 540 640 430 636 C300 614 180 598 112 586 C100 568 92 548 86 524 Z"/>
-            <!-- top vents -->
-            <circle class="k-dark" cx="230" cy="80" r="5"/>
-            <circle class="k-dark" cx="322" cy="62" r="5"/>
-            <circle class="k-dark" cx="500" cy="86" r="5"/>
-            <!-- lower side panel and HANS post recess -->
-            <path class="k-line" d="M156 430 C210 404 270 420 330 456 C420 494 560 504 754 500"/>
-            <path class="k-panel" d="M164 430 C182 408 254 408 274 438 C290 470 274 506 232 510 C192 512 164 482 164 430 Z"/>
-            <circle class="k-panel" cx="216" cy="466" r="28"/>
-            <circle class="k-dark" cx="216" cy="466" r="11"/>
-            <!-- brow fin above the visor -->
-            <path class="k-panel" d="M332 256 L466 188 L476 198 L346 268 Z"/>
-            <!-- visor -->
-            <path class="k-visor" d="M322 290 C322 266 338 256 366 255 L690 245 L736 410 L544 420 C510 422 480 412 456 398 C398 366 324 330 322 290 Z"/>
-            <path class="k-line" d="M420 318 L702 300"/>
-            <!-- visor strip (zone sits on top) -->
-            <path class="k-panel" d="M366 255 L690 245 L699 280 L370 288 C350 286 338 276 334 266 Z"/>
-            <!-- visor pivots -->
-            <circle class="k-panel" cx="382" cy="312" r="11"/>
-            <circle class="k-panel" cx="456" cy="304" r="11"/>
-            <path class="k-dark" d="M520 430 C540 422 600 428 612 444 C618 464 590 476 560 474 C535 472 515 454 520 430 Z"/>
-            <circle class="k-panel" cx="565" cy="450" r="9"/>
+          <svg class="kitart" viewBox="30 30 1600 1250" aria-label="Helmet branding zones">
+            <!-- Arai GP7, right side, traced from Archie's Spindrift helmet design; livery shown as outlines -->
+            <path class="k-body" d="M133,341 130,365 138,406 105,471 86,529 71,598 62,622 57,669 57,776 60,794 67,803 67,825 63,837 70,852 80,908 93,955 122,1031 153,1088 169,1094 185,1112 198,1118 190,1123 167,1122 167,1135 210,1195 214,1211 237,1232 257,1236 265,1254 263,1260 1588,1259 1597,1242 1594,1232 1539,1229 1486,1218 1490,1215 1598,1215 1611,1190 1610,1184 1599,1183 1596,1177 1606,1175 1610,1170 1612,1114 1621,1032 1621,952 1617,929 1602,900 1590,853 1582,846 1560,841 1577,834 1578,820 1413,446 1407,441 1387,440 1330,345 1253,253 1203,208 1161,177 1104,143 1044,116 982,96 912,83 904,76 892,79 861,77 857,74 871,71 874,65 867,58 849,51 807,60 784,73 773,73 768,67 760,66 744,72 706,73 643,81 527,111 408,161 319,214 268,256 250,258Z"/>
+            <path class="k-roll" d="M171 1140 C500 1150 700 1165 863 1172 C1100 1185 1400 1205 1596 1221 L1600 1262 L210 1262 Z"/>
+            <path class="k-line" d="M1605,1145 1617,1003 1612,933 1599,924 1533,914 1519,901 1497,862 1462,866 1447,873 1546,1003 1541,1006 213,912 288,931 314,947 471,1147 856,1168 718,994 693,979 590,958 580,952 583,949 1507,1015 1514,1019 1404,1024 1400,1030 1465,1113 1491,1135 1526,1149 1594,1166 1600,1162Z"/>
+            <path class="k-line" d="M1514,861 1525,892 1538,906 1556,913 1602,914 1585,901 1563,899 1555,894 1551,877 1556,870 1583,870 1563,859 1561,848 1548,842 1543,853Z"/>
+            <path class="k-line" d="M97,853 223,866 288,774 162,761Z"/>
+            <path class="k-line" d="M451,570 395,645 391,658 443,661Z"/>
+            <path class="k-line" d="M464,534 466,554 453,682 441,685 365,677 369,663Z"/>
+            <path class="k-line" d="M352,502 344,503 268,608 260,626 245,640 233,659 235,664 311,672 327,670Z"/>
+            <path class="k-line" d="M717,428 685,451 668,487 637,816 637,847 643,866 664,894 696,910 882,928 917,923 939,910 958,886 965,867 966,837 865,792 859,792 856,811 844,823 762,815 754,803 760,716 741,693 724,662 719,643 719,607 738,567 753,553 775,542 788,528 808,529 839,520 842,532 869,535 883,545 989,536 997,526 993,490 972,459 938,441 756,423Z"/>
+            <path class="k-line" d="M424,393 365,471 355,502 335,668 339,674 355,676 357,682 297,770 440,786 443,798 436,885 543,896 548,889 558,776 607,706 605,700 566,693 592,413 583,407Z"/>
+            <path class="k-line" d="M395,350 400,359 480,364 497,369 572,372 581,376 792,393 801,397 839,397 852,402 879,401 1093,424 1153,421Z"/>
+            <path class="k-line" d="M64,778 68,781 141,660 153,647 171,640 215,644 233,640 242,620 255,609 350,475 363,448 365,425 369,423 377,436 417,382 593,397 603,402 579,663 583,676 639,678 660,474 673,449 689,432 721,415 756,412 943,431 972,445 997,473 1007,499 1010,532 1072,525 1084,521 1084,517 1016,426 1004,420 405,365 383,371 384,384 377,409 370,414 368,407 379,369 375,362 253,353 200,344 151,343 137,353 134,361 141,408 168,485 202,563 197,563 181,526 176,525 164,535 111,606 96,616 72,617 67,621 62,683Z"/>
+            <path class="k-line" d="M165,330 170,336 189,340 381,354 377,347 343,344 319,335 295,313 260,268 252,269Z"/>
+            <path class="k-line" d="M1327,459 1318,433 1287,376 1223,290 1155,227 1087,183 1083,185 1094,210 1088,234 1055,277 1035,286 1017,281 1040,272 1053,256 1049,252 558,207 523,211 500,203 415,194 361,195 311,230 313,239 358,305 389,324 399,336 415,341 1236,418 1253,424 1246,428 1102,435 1104,444 1153,504Z"/>
+            <path class="k-line" d="M419,164 425,170 513,176 526,168 545,175 550,166 568,164 584,168 588,162 601,161 621,167 611,181 624,187 868,207 878,203 914,213 1070,226 1079,223 1080,206 1073,191 1051,174 1014,155 1006,157 1009,178 1004,182 1007,191 1003,194 907,170 898,181 880,182 867,175 868,162 859,156 891,154 987,167 989,150 985,147 960,147 943,155 872,145 773,145 789,128 838,131 871,122 960,139 968,137 956,126 982,131 1060,160 1114,189 1156,218 1193,249 1257,319 1299,381 1336,454 1346,456 1379,445 1355,396 1321,345 1276,289 1218,230 1123,161 1066,133 989,105 899,85 820,86 758,77 697,80 603,96 545,112 476,137Z"/>
+            <rect class="k-line" x="930" y="998" width="380" height="96" rx="14" stroke-dasharray="6 5"/>
+            <path class="k-visor" d="M1578,828 1416,456 1405,442 1387,446 1350,469 1342,468 1334,460 1312,471 1267,480 1215,496 1119,515 1123,527 1098,536 1081,538 1068,530 1058,543 1044,543 1038,536 1000,536 987,542 918,547 916,553 922,574 904,585 883,583 881,552 875,546 865,551 822,553 814,567 777,567 772,559 767,559 759,565 759,577 755,582 741,581 734,599 730,635 735,656 746,678 763,698 766,720 795,747 840,778 855,783 860,772 837,711 841,707 876,706 903,766 903,775 919,801 957,814 970,824 971,834 978,840 1105,885 1187,899 1265,895 1434,871 1434,856 1438,852 1492,846 1504,858 1506,842 1551,839 1571,835Z"/>
+            <path class="k-panel" d="M770 600 C770 560 800 548 840 552 L990 560 C1030 565 1040 600 1030 640 C1020 680 980 690 940 680 L880 668 C840 690 790 680 775 650 Z"/>
+            <circle class="k-dark" cx="822" cy="624" r="28"/><circle class="k-dark" cx="977" cy="611" r="28"/><circle class="k-panel" cx="985" cy="880" r="20"/>
+            <circle class="k-panel" cx="512" cy="1030" r="80"/><circle class="k-dark" cx="512" cy="1030" r="34"/>
             <!-- branding zones -->
-            <circle class="zone" data-zone="helmetBadge" cx="180" cy="290" r="42"/>
+            <path class="zone" data-zone="helmetTitle" d="M430 229 L1120 272 L1120 392 L430 350 Z"/>
+            <circle class="zone" data-zone="helmetBadge" cx="1417" cy="1083" r="52"/>
           </svg>
           <figcaption>Helmet</figcaption>
         </figure>
         <figure class="kit">
-          <svg class="kitart" viewBox="0 0 360 520" aria-label="Race suit branding zones">
-            <!-- one-piece race suit, front view -->
-            <path class="k-body" d="M146 34 L110 52 Q92 60 88 80 L60 290 L62 306 L98 306 L100 290 L120 160 L120 300 L118 498 L170 498 L178 342 L182 342 L190 498 L242 498 L240 300 L240 160 L260 290 L262 306 L298 306 L300 290 L272 80 Q268 60 250 52 L214 34 Q180 50 146 34 Z"/>
-            <!-- collar -->
-            <path class="k-panel" d="M146 34 Q180 50 214 34 L216 22 Q180 38 144 22 Z"/>
-            <!-- epaulettes -->
-            <path class="k-panel" d="M112 56 L146 38 L152 50 L118 70 Z M248 56 L214 38 L208 50 L242 70 Z"/>
-            <!-- zip -->
-            <path class="k-line" d="M180 46 L180 330"/>
-            <!-- side stripes on arms and legs -->
-            <path class="k-stripe" d="M92 92 L68 286 M268 92 L292 286 M124 304 L124 486 M236 304 L236 486"/>
-            <!-- elbow and knee seams -->
-            <path class="k-line" d="M76 190 L108 192 M284 190 L252 192 M120 400 L172 400 M188 400 L240 400"/>
-            <!-- belt -->
-            <path class="k-panel" d="M120 266 H240 V286 H120 Z"/>
-            <!-- cuffs and boots -->
-            <path class="k-dark" d="M62 294 H98 V306 H62 Z M262 294 H298 V306 H262 Z M118 478 H170 V498 H118 Z M190 478 H242 V498 H190 Z"/>
-            <!-- branding zone: chest -->
-            <rect class="zone" data-zone="suitChest" x="128" y="92" width="44" height="26" rx="3"/>
+          <svg class="kitart suitart" viewBox="31 31 832 936" aria-label="Race suit branding zones">
+            <!-- v9 suit (front) line drawing; Alpinestars marks on both shoulders (same unflipped logo, tip up, same size); solid red livery panels on the viewer's left chest and viewer's right upper arm; no collar box; no left-arm or right-chest placeholder bars; name flag box kept; red side stripes on torso and legs only -->
+            <g clip-path="url(#clip-suit-hem)">
+            <path class="k-body" d="M362,48 353,54 346,71 329,89 182,143 174,152 151,201 117,294 84,430 69,524 58,546 50,579 50,624 54,659 45,821 47,863 51,875 63,887 71,911 78,920 93,926 124,925 146,914 155,890 167,875 173,859 173,797 183,736 178,689 190,658 196,588 206,545 213,482 217,478 223,481 230,507 241,765 240,805 230,880 179,1468 168,1560 168,1624 163,1700 166,1875 173,1893 188,1904 192,1911 198,1941 210,1950 228,1954 257,1954 282,1947 289,1939 294,1916 321,1902 334,1884 343,1826 344,1754 353,1629 370,1505 387,1337 401,1260 430,1161 439,1066 445,1058 449,1064 457,1154 486,1254 505,1369 519,1516 536,1638 544,1750 545,1824 551,1874 558,1892 567,1902 595,1916 597,1931 604,1945 631,1954 668,1953 683,1948 691,1941 697,1910 716,1891 722,1876 725,1721 720,1558 710,1477 662,922 646,778 663,494 670,477 676,475 680,482 687,546 697,589 703,659 715,691 710,738 720,798 720,859 727,877 738,890 747,914 765,924 799,926 815,920 822,911 830,887 841,876 846,862 847,797 838,647 842,623 841,573 835,549 824,525 808,426 781,312 752,225 720,147 564,89 546,70 538,53 530,48 504,45Z"/>
+            <path class="k-dark" d="M695,1906 628,1914 596,1913 597,1933 600,1942 604,1946 622,1953 662,1954 675,1952 686,1947 693,1940Z"/>
+            <path class="k-dark" d="M194,1906 196,1940 211,1951 227,1954 260,1954 280,1949 289,1942 293,1927 293,1912 260,1914Z"/>
+            <path class="k-dark" d="M733,868 734,885 743,902 746,914 752,919 768,925 801,926 814,922 821,915 828,892 834,883 834,871 828,864 806,857 754,857 738,863Z"/>
+            <path class="k-dark" d="M61,868 60,884 65,892 72,915 79,922 92,926 119,926 143,918 148,913 150,902 160,884 160,868 155,863 138,857 88,857 69,862Z"/>
+            <path class="k-dark" d="M636,119 640,252 664,252 674,262 686,262 712,172 725,171 725,142 711,142 648,119Z"/>
+            <path class="k-dark" d="M259,119 246,119 182,143 169,143 169,168 182,168 184,171 202,241 202,249 206,258 218,258 229,247 253,247 253,202Z"/>
+            <path class="k-dark" d="M329,88 331,105 346,125 362,140 375,149 391,156 424,163 486,161 507,154 536,135 564,101 564,88 544,66 539,53 535,49 506,45 420,45 358,48 352,54 351,63Z"/>
+            <path class="k-line" d="M675,1301 630,1286 608,1286 566,1305 505,1344 523,1511 559,1513 627,1503 661,1490 682,1474Z"/>
+            <path class="k-line" d="M212,1301 205,1474 224,1489 260,1503 314,1512 348,1513 364,1511 382,1344 335,1313 283,1287 275,1285 257,1286Z"/>
+            <path class="k-line" d="M441,1010 428,1027 417,1050 403,1102 398,1154 398,1206 402,1248 429,1151 437,1059 441,1037Z"/>
+            <path class="k-line" d="M481,814 447,815 447,970 481,956Z"/>
+            <path class="k-line" d="M486,814 486,960 447,976 447,1003 456,1012 467,1029 484,1073 493,1127 494,1175 490,1174 488,1120 479,1072 461,1028 447,1009 447,1035 452,1062 459,1148 487,1250 490,1187 495,1187 491,1260 505,1339 560,1303 605,1282 627,1281 637,1283 680,1299 687,1475 685,1478 660,1496 629,1507 564,1517 524,1515 540,1632 549,1763 550,1832 558,1881 565,1894 572,1900 599,1910 638,1912 666,1909 701,1898 712,1889 717,1877 720,1797 720,1693 716,1638 716,1565 706,1483 692,1309 669,1189 642,993 630,866 627,807Z"/>
+            <path class="k-line" d="M442,815 261,808 253,924 243,1019 223,1164 196,1308 183,1474 172,1567 172,1635 168,1688 170,1872 173,1884 181,1894 195,1902 216,1908 250,1912 285,1911 314,1901 323,1894 330,1881 338,1833 339,1759 349,1622 364,1515 324,1517 258,1507 227,1496 202,1478 200,1460 207,1299 221,1292 254,1282 282,1282 329,1304 383,1339 398,1255 394,1211 394,1150 400,1093 406,1068 418,1036 431,1014 441,1003Z"/>
+            <path class="k-line" d="M752,595 705,635 707,657 719,686 714,734 720,760 724,800 721,801 719,833 722,834 725,861 731,874 735,864 749,857 783,854 800,855 828,863 834,869 835,876 839,870 843,852 843,809 834,646Z"/>
+            <path class="k-line" d="M140,595 59,646 50,801 50,854 53,868 58,876 60,868 65,863 86,856 140,856 157,863 162,869 162,874 168,860 170,834 174,833 170,787 179,731 174,702 174,686 185,660 188,636Z"/>
+            <path class="k-line" d="M822,533 755,592 835,641 840,613 839,579 833,552 825,534Z"/>
+            <path class="k-line" d="M68,532 57,558 52,587 52,615 57,641 137,592Z"/>
+            <path class="k-line" d="M678,301 667,369 668,413 675,447 674,361Z"/>
+            <path class="k-line" d="M645,233 627,339 625,396 630,431 638,458 647,478 660,494 674,459 664,421 662,372 667,332 680,269Z"/>
+            <path class="k-line" d="M249,229 213,265 229,370 227,422 217,459 232,495 244,478 255,453 263,422 266,398 265,348Z"/>
+            <path class="k-line" d="M719,156 684,270 678,365 679,454 682,459 693,553 702,591 704,630 820,529 804,429 784,342 770,293 773,290 741,200 736,198Z"/>
+            <path class="k-line" d="M179,154 157,200 152,202 125,273 112,318 115,319 89,428 72,529 188,630 191,590 202,540 213,451 213,411 216,410 218,416 217,445 223,415 224,365 214,302 218,371 218,408 215,409 207,264 198,233 198,201 190,200Z"/>
+            <path class="k-line" d="M262,119 253,218 271,373 268,420 257,460 263,521 266,591 266,704 262,801 442,809 443,788 447,789 447,809 481,808 482,788 486,789 487,808 626,801 622,712 622,586 626,509 632,454 623,419 620,373 627,307 641,233 639,227 634,120 567,96 554,117 534,138 517,150 486,162 485,759 481,758 481,163 447,165 447,758 443,759 442,165 408,162 375,150 359,139 343,123 329,104 326,96Z"/>
+            <rect class="k-line" x="401" y="763" width="40" height="22"/><text class="k-txt" x="451" y="779" font-size="17" font-weight="800">ARCHIE OWEN</text>
+            <!-- crisp Alpinestars marks (shoulders, hip, legs, cuff fragments) -->
+            <defs>
+              <clipPath id="clip-lcuff"><rect x="40" y="790" width="130" height="55"/></clipPath>
+              <clipPath id="clip-rcuff"><rect x="716" y="790" width="140" height="55"/></clipPath>
+              <clipPath id="clip-suit-hem"><rect x="0" y="0" width="900" height="952"/></clipPath>
+            </defs>
+            <g class="a-star" transform="translate(338.0 772.0) rotate(-6) scale(1.02) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g>
+            <g class="a-star-light" transform="translate(227.0 188.0) rotate(-90) scale(1.00) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g>
+            <g class="a-star-light" transform="translate(666.0 188.0) rotate(-90) scale(1.00) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g>
+            <g class="a-star" transform="translate(221.0 1693.0) rotate(92) scale(1.59) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g>
+            <g class="a-star" transform="translate(670.0 1680.0) rotate(-88) scale(1.59) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g>
+            <g clip-path="url(#clip-lcuff)"><g class="a-star" transform="translate(178.0 815.0) rotate(180) scale(0.62) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g></g>
+            <g clip-path="url(#clip-rcuff)"><g class="a-star" transform="translate(708.0 822.0) rotate(180) scale(0.62) translate(-50 -20.15)"><path fill-rule="evenodd" d="M99.8,6.2 L55.5,11.3 L54.6,9.1 L54.6,0.2 L53.5,0.2 L52.5,1.9 L36.8,13.8 L32.2,13.8 L22.8,15.7 L15.9,18.2 L10.9,21.4 L4.7,28.3 L0.4,31.6 C-0.2,34.8 1.8,40.0 10.0,40.1 C13.0,40.1 15.2,38.9 18.6,38.2 L31.6,32.6 L50.9,39.2 L50.9,40.1 L53.9,40.1 L54.6,27.8 L55.5,24.4 L99.8,6.2 Z M73.0,12.7 L72.6,14.5 L52.2,22.8 L51.3,35.2 L31.0,29.6 L9.1,37.7 L2.4,36.8 L2.4,34.8 L7.1,30.0 L29.3,22.0 L25.3,22.0 L21.7,24.5 L14.0,25.2 L14.6,22.5 L25.3,18.1 L37.4,16.8 L49.8,7.4 L52.2,8.3 L52.4,14.9 L73.0,12.7 Z M21.7,28.5 L18.4,28.9 L14.2,30.2 L12.1,32.1 L15.4,32.6 L18.4,30.7 L21.7,28.8 Z"/></g></g>
+            <!-- red side panels: torso and legs only, none on the sleeves, matching the v9 design -->
+            <path class="k-stripe" d="M255,465 253,465 241,488 231,499 242,741 242,804 232,878 195,1296 197,1296 211,1223 231,1096 248,954 258,836 264,703 264,592 261,522Z"/>
+            <path class="k-stripe" d="M633,458 624,592 624,711 632,865 642,974 660,1117 691,1297 693,1297 659,909 646,804 644,769 651,632 661,499 650,488 635,458Z"/>
+            <!-- solid red livery panels, placed on Archie's marked boxes: viewer's left chest and viewer's right upper arm (angled, larger) -->
+            <rect class="k-livery" x="299" y="305" width="126" height="51" rx="6"/>
+            <g transform="translate(728 318) rotate(-10)"><rect class="k-livery" x="-35" y="-20" width="70" height="40" rx="5"/></g>
+              <path class="k-body" fill="none" stroke-linecap="square" d="M224 950 L664 950"/>
+            </g>
           </svg>
           <figcaption>Race suit</figcaption>
         </figure>
       </div>
-      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. Exact positions are agreed with Hitech.</p>
+      <p class="key"><i></i>Where your logo goes with the package selected. Each Partner has one of the three car positions; choose one above to see it. Exact positions are agreed with Hitech. The helmet&rsquo;s title sponsor band, above the 40, is for the main sponsor only.</p>
     </div>
   </div>
 </section>
@@ -896,6 +939,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
           <option>Saudi F4, rest of 2026</option>
           <option>FT4 Winter Series 2027</option>
           <option>F4 CEZ Championship 2027</option>
+          <option>Helmet &ndash; Title sponsor band (main sponsor)</option>
           <option>Not sure yet</option>
         </select>
       </label>
@@ -925,11 +969,20 @@ let carChoice = "carSide";
 const pOptions = document.getElementById("partner-options");
 const pChoices = pOptions.querySelectorAll("button");
 let partnerChoice = "carNose";
+/* Helmet title sponsor band: between the two white lines above the 40, main sponsor only. */
+const hOptions = document.getElementById("helmet-options");
+const hTitle = document.getElementById("opt-helmet-title");
+let helmetTitle = true;
+/* No suit logo zones remain on the drawing. Suit options stay hidden; picker must not error. */
+const sOptions = document.getElementById("suit-options");
+const sSleeve = document.getElementById("opt-suit-sleeve");
+let suitSleeve = true;
+if (sSleeve) sSleeve.addEventListener("click", () => { suitSleeve = !suitSleeve; show(); });
+hTitle.addEventListener("click", () => { helmetTitle = !helmetTitle; show(); });
 /* Positions taken by championship sponsors in each series (the logo can't go there). */
 const CHAMP_RESERVED = {};
 const cChoices = document.querySelectorAll("#champ-options button");
 let champ = "british";
-const suitChoice = "suitChest";
 function show() {
   tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tier === tier)));
   options.hidden = tier !== "principal";
@@ -940,7 +993,11 @@ function show() {
   choices.forEach(b => { b.disabled = reserved.includes(b.dataset.choice); });
   choices.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.choice === carChoice)));
   pChoices.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pchoice === partnerChoice)));
-  const on = [suitChoice, ...(tier === "principal" ? [...ZONES.principal, carChoice]
+  hOptions.hidden = tier !== "principal";
+  sOptions.hidden = true;
+  if (sSleeve) sSleeve.setAttribute("aria-pressed", String(suitSleeve));
+  hTitle.setAttribute("aria-pressed", String(helmetTitle));
+  const on = [...(tier === "principal" ? [...ZONES.principal, carChoice, ...(helmetTitle ? ["helmetTitle"] : [])]
            : tier === "partner" ? [...ZONES.partner, partnerChoice] : ZONES[tier])];
   document.querySelectorAll(".zone").forEach(z => z.classList.toggle("on", on.includes(z.dataset.zone)));
 }
