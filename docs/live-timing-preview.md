@@ -8,7 +8,7 @@ Base: main at 6bd7aea003ee813309bb9d471915fed5db42de0d.
 
 - Existing logo: images/logo-40.svg (red #fd0003).
 - Helmet colour reference: images/bahrain-garage.jpg and images/bahrain-p1-parc-ferme.jpg. Approximate display colours are not a manufacturer's paint specification.
-- Championship-linked timing: https://its-live.net/live/f4sac
+- Championship-linked timing: https://www.its-live.net/live/f4sac/2026
 - Official R5 results board: https://www.its-results.com/f4sac/2026/0f49751d-ac2f-4931-b3ca-1c9f0e05bd81
 - ITS custom live feed product: https://www.itschrono.com/en/products/its-monitoring
 - Provider documents a dedicated API key/licence for custom data access. No keys are embedded, no paid feed is scraped and no subscription is created.
@@ -36,3 +36,5 @@ Session reports must identify source documents and distinguish official classifi
 - Individual lap validity is UNKNOWN except lap 5, accepted as the provisional best. CSV retains UNKNOWN instead of defaulting missing flags to true.
 - The 1:57.706 ideal is the sum of the best published sectors from different laps; it is explicitly a calculation and not an actual lap.
 - New session coverage requires verified source data and a reviewed content update. No automatic capture or report publication is configured in this preview.
+
+The deployed preview initially reached a connection error on the non-www provider host. The provider’s www /2026 route and Round 5 FP1 timing screen /2026/round5/10 were visually verified in the browser on 10 December 2026. The page uses the verified www event selector.
