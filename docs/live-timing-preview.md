@@ -38,3 +38,12 @@ Session reports must identify source documents and distinguish official classifi
 - New session coverage requires verified source data and a reviewed content update. No automatic capture or report publication is configured in this preview.
 
 The deployed preview initially reached a connection error on the non-www provider host. The provider’s www /2026 route and Round 5 FP1 timing screen /2026/round5/10 were visually verified in the browser on 10 December 2026. The page uses the verified www event selector.
+
+## User-supplied branded dashboard — 10 December 2026
+
+- The user supplied https://archie-owen-live.owen-hq.workers.dev/ as the intended live-timing design and approved that direction. This preview embeds that existing app unchanged in the full-width timing panel; it does not copy or restyle its data feed.
+- The app provides actual event/session selectors, timing rows, Archie lap history and charts. The parent review compared the Q1 headline to the official provisional classification: P3, 11 laps, 1:56.991 on lap 7 and +0.161 to the leader. The app's lap-position history has not been independently verified as official historical rank.
+- The wrapper clearly labels dashboard clocks as Qatar UTC+3. The three-hour UK conversion is limited to the December Lusail dates, when the UK is on GMT. Historical sessions may fall under a different UK daylight-saving offset.
+- The official ITS timing fallback and official results link remain visible. The overlay remains labelled unofficial and timing provisional.
+- The Worker source, hosting ownership and backend feed permissions have not been established by this repository change. No Worker configuration, API, credentials, licensing or feed integration is changed or reused.
+- Replays, the UK timetable and existing FP1 report content remain unchanged. Production still requires accept after review of this exact new preview.
