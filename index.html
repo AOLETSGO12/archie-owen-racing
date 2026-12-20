@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Archie Owen, 15-year-old Welsh Formula 4 race winner with Hitech for 2027 British F4. Saudi F4 championship leader with four wins from eight races.">
+<meta name="description" content="Archie Owen, 2026 Saudi F4 champion with eight wins and 12 podiums from 12 races. The Welsh driver joins Hitech for the 2027 British F4 season.">
 <meta property="og:title" content="Archie Owen Racing">
-<meta property="og:description" content="Hitech British F4 driver for 2027. Saudi F4 championship leader with four wins in his first season of car racing.">
-<meta property="og:image" content="https://archieowenracing.com/images/jeddah-race-win.jpg">
-<meta property="og:image:width" content="1800">
-<meta property="og:image:height" content="1200">
-<meta property="og:image:alt" content="Archie Owen holding his Saudi F4 race-winner's trophy">
+<meta property="og:description" content="Four wins at Lusail, eight in the season and the 2026 Saudi F4 title for Archie Owen. He joins Hitech for British F4 in 2027.">
+<meta property="og:image" content="https://archieowenracing.com/images/lusail-p1.webp">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Archie Owen holding the P1 board at Lusail under the floodlights">
 <meta property="og:url" content="https://archieowenracing.com/">
 <meta property="og:site_name" content="Archie Owen Racing">
 <meta name="twitter:card" content="summary_large_image">
@@ -200,20 +200,23 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; text-align: cen
 
 .hero-bg { position: absolute; top: 0; bottom: 0; right: 0; width: 72%; }
 .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 45% center; display: block; max-width: 100%; }
-.hero-bg::before, .hero-bg::after { content: ""; position: absolute; inset: 0; }
-.hero-bg::before { background: linear-gradient(to right, var(--bg), rgba(11,11,14,.3) 30%, transparent); }
-.hero-bg::after { background: linear-gradient(to top, var(--bg), transparent 40%, rgba(11,11,14,.6)); }
+.hero-bg::before, .hero-bg::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.hero-bg::before { background: linear-gradient(to right, var(--bg), rgba(11,11,14,.62) 23%, transparent 57%); }
+.hero-bg::after { background: linear-gradient(to top, var(--bg), transparent 42%, transparent 74%, rgba(11,11,14,.54)); }
 .hero-text { max-width: 36rem; margin-top: 112px; }
 .hero-text .lede { max-width: 28rem; color: rgba(244,244,246,.85); text-shadow: 0 1px 12px rgba(0,0,0,.9); }
 .hero h1 { text-shadow: 0 4px 18px rgba(0,0,0,.5); }
 .hero .eyebrow { color: var(--red-hi); }
+@media (min-width: 761px) and (max-width: 1024px) {
+  .hero-text .lede { max-width: 44vw; }
+}
 .hero nav .btn, .hero .ctas .btn:not(.red) { background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .stats { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); margin-top: 80px; }
 .stats div { background: rgba(11,11,14,.75); }
 .credit { margin-top: 12px; text-align: right; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--faint); }
 @media (max-width: 760px) {
-  .hero-bg { left: 0; width: 100%; bottom: auto; height: 460px; }
-  .hero-bg::before { background: linear-gradient(to bottom, rgba(11,11,14,.7), transparent 50%, var(--bg)); }
+  .hero-bg { left: 0; top: 76px; width: 100%; bottom: auto; height: 390px; }
+  .hero-bg::before { background: linear-gradient(to bottom, var(--bg), transparent 22%, transparent 60%, var(--bg) 87%); }
   .hero-bg::after { content: none; }
   .hero-text { margin-top: 330px; }
 }
@@ -223,6 +226,16 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; text-align: cen
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: 100%; }
 .photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 14px 10px; font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.88); background: linear-gradient(to top, rgba(0,0,0,.8), transparent); }
 .hero-photo { aspect-ratio: 3 / 2; max-width: 100%; }
+.lusail { display: grid; grid-template-columns: 1.15fr 1.38fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; margin-top: 40px; height: min(52vw, 560px); }
+.lusail figure:first-child { grid-row: 1 / 3; }
+.lusail figure:last-child { grid-area: 1 / 3 / 3 / 4; }
+.lusail + .gallery { margin-top: 12px; }
+@media (max-width: 760px) {
+  .lusail { grid-template-columns: 1fr 1fr; grid-template-rows: 76vw 59vw 59vw; height: auto; }
+  .lusail figure { grid-column: span 2; }
+  .lusail figure:first-child, .lusail figure:last-child { grid-area: 1 / auto / 2 / span 1; }
+  .lusail figcaption { font-size: 11px; letter-spacing: .08em; padding-inline: 10px; }
+}
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; gap: 12px; margin-top: 40px; }
 .gallery .wide { grid-column: span 2; grid-row: span 2; }
 .gallery .tall { grid-row: span 2; }
@@ -420,7 +433,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
 
 
 <section class="hero">
-  <div class="hero-bg"><img src="images/jeddah-race-win.jpg" fetchpriority="high" decoding="async" alt="Archie Owen holding his first-place trophy after Saudi F4 Round 2 Race 2" style="object-position:60% 30%"></div>
+  <div class="hero-bg"><img src="images/lusail-p1.webp" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Archie Owen holding the P1 board beside his car at Lusail under the floodlights" style="object-position:59% 25%"></div>
   <div class="wrap">
     <nav aria-label="Main">
       <a class="brand" href="#top"><svg class="logo" role="img" aria-label="Archie Owen #40 logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1849 1055" fill="#fd0003"><path fill-rule="evenodd" d="M0 1046 L276 1047 L400 832 L124 832 Z M599 8 L249 615 L523 615 L521 626 L402 831 L724 831 L726 1047 L968 1047 L969 788 L1063 617 L969 615 L969 8 Z M724 279 L725 616 L528 617 L527 612 L719 280 Z M1244 18 L1206 41 L1184 63 L1172 80 L1152 126 L1144 170 L1143 871 L1150 921 L1170 971 L1185 992 L1205 1012 L1226 1027 L1262 1043 L1311 1053 L1663 1054 L1719 1046 L1763 1028 L1795 1004 L1822 969 L1841 921 L1848 872 L1848 182 L1841 133 L1822 85 L1800 55 L1768 29 L1732 12 L1687 2 L1328 0 L1281 6 Z M1412 215 L1571 214 L1590 220 L1602 236 L1604 809 L1598 826 L1590 834 L1578 839 L1413 839 L1401 834 L1393 826 L1388 815 L1387 246 L1393 228 L1401 220 Z"/></svg><span class="brand-name">ARCHIE OWEN</span></a>
@@ -433,10 +446,10 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
       </div>
     </nav>
     <div class="hero-grid"><div class="hero-text">
-    <p class="eyebrow">Welsh · Formula 4 · Championship leader</p>
+    <p class="eyebrow">Welsh · 2026 Saudi F4 champion</p>
     <h1>Archie<br>Owen</h1>
     <p class="tagline">Hitech British F4 Driver · 2027</p>
-    <p class="lede">Confirmed with Hitech for a full 2027 British F4 season. Archie made his car-racing debut in September 2026, has won four of his first eight Saudi F4 races, finished on the podium in all eight, and leads the championship by 47 points.</p>
+    <p class="lede">Archie clinched the Saudi F4 title with two races to spare and won all four races at Lusail. He finished his debut season with eight wins, 12 podiums from 12 starts and 266 points, 78 clear of Isaac Seah.</p>
     <div class="ctas">
       <a class="btn red" href="#sponsor">Partner with Archie</a>
       <a class="btn" href="#programme">2027 programme</a>
@@ -444,12 +457,12 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
     </div>
     </div>
     <dl class="stats">
-      <div><dt>Saudi F4 wins</dt><dd>4</dd></div>
-      <div><dt>Saudi F4 podiums</dt><dd>8</dd></div>
-      <div><dt>Saudi F4 standings after Rd 4</dt><dd>P1</dd></div>
+      <div><dt>Saudi F4 wins</dt><dd>8</dd></div>
+      <div><dt>Saudi F4 podiums</dt><dd>12</dd></div>
+      <div><dt>Final standings</dt><dd>P1</dd></div>
       <div><dt>2027 British F4</dt><dd>Hitech</dd></div>
     </dl>
-    <p class="credit">1st place, Saudi F4 Round 2 Race 2 · Jeddah</p>
+    <p class="credit">Saudi F4 · Lusail, Qatar · December 2026</p>
   </div>
 </section>
 
@@ -464,6 +477,8 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         <figcaption><strong>Dominic Stott</strong>, Hitech British F4 Team Manager</figcaption>
       </figure>
       <ul class="press">
+        <li><a href="https://www.f4saudiarabia.com/results?year=2026" target="_blank" rel="noopener"><span>Saudi F4 · Final standings</span>Archie Owen wins the 2026 title with 266 points</a></li>
+        <li><a href="https://www.arabnews.com/motorsport/archie-owen-caps-2026-aramco-f4-saudi-arabian-championship-with-fifth-straight-victory-in-lusail-3016569" target="_blank" rel="noopener"><span>Arab News · 15 Dec 2026</span>Fifth win in a row for Owen in the Lusail finale</a></li>
         <li><a href="https://fiaformula4.com/archie-owen-steps-up-with-hitech-for-2027-british-f4/" target="_blank" rel="noopener"><span>FIA British F4 · 28 Oct 2026</span>Archie Owen steps up with Hitech for 2027 British F4</a></li>
         <li><a href="https://www.arabnews.com/motorsport/archie-owen-ends-marlon-bayers-winning-streak-to-win-race-2-of-aramco-f4-saudi-arabian-championship-round-2-3005551" target="_blank" rel="noopener"><span>Arab News · Oct 2026</span>Archie Owen ends Marlon Bayer&rsquo;s winning streak to win Race 2 of Round 2</a></li>
         <li><a href="https://english.aawsat.com/sports/5325393-archie-owen-claims-maiden-f4-victory-aramco-saudi-arabian-championship-opener" target="_blank" rel="noopener"><span>Asharq Al-Awsat · 3 Oct 2026</span>Archie Owen claims maiden F4 victory in Saudi championship opener</a></li>
@@ -485,6 +500,10 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
       <li class="win"><p class="when">Oct 2026</p><h3>P4 and a rookie podium on F4 CEZ debut, Hungaroring</h3><p>Hitech's sole entry at the F4 CEZ season finale in Hungary. Fourth overall and second in the rookie class, in a new championship against a new field.</p></li>
       <li class="win"><p class="when">Nov 2026</p><h3>Bahrain double podium takes the championship lead</h3><p>Wins Race 1 of Round 3 at the Bahrain International Circuit by 0.575s and finishes second in Race 2, moving to the top of the Saudi F4 standings with a 40-point lead.</p></li>
       <li class="win"><p class="when">Nov 2026</p><h3>Lights-to-flag win extends the lead</h3><p>Second in Race 1 of Round 4 at Bahrain, then leads every lap of Race 2 to win by 2.6s. Eight podiums from eight Saudi F4 races, and a 47-point championship lead.</p></li>
+      <li class="win"><p class="when">10 Dec 2026</p><h3>First win at Lusail</h3><p>Archie wins Round 5 Race 1 for 7.23 Racing, finishing 4.132 seconds ahead of Harrison Mackie. He sets the fastest lap of the race in 1:57.143.</p></li>
+      <li class="win"><p class="when">11 Dec 2026</p><h3>Saudi F4 champion with two races to spare</h3><p>A second win at Lusail takes Archie to 216 points. With a 64-point lead over Isaac Seah, he seals the title before the final round.</p></li>
+      <li class="win"><p class="when">13 Dec 2026</p><h3>Seven wins for the season</h3><p>Archie opens Round 6 with his fourth consecutive win, finishing 8.642 seconds clear of Seah over 12 laps.</p></li>
+      <li class="win"><p class="when">14 Dec 2026</p><h3>Four out of four in Qatar</h3><p>Archie passes Seah on lap eight and wins the final race by 8.750 seconds. His fastest lap of 1:56.835 caps a season of 12 podiums in 12 races.</p></li>
     </ol>
 
     <div class="results">
@@ -499,6 +518,10 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
               <tr><td>Saudi F4 Rd 2, Jeddah</td><td class="team">7.23 Racing (run by Hitech)</td><td class="res win">WIN, Race 2 (from P3)</td></tr>
               <tr><td>Saudi F4 Rd 3, Bahrain</td><td class="team">7.23 Racing (run by Hitech)</td><td class="res win">WIN, Race 1 · P2, Race 2</td></tr>
               <tr><td>Saudi F4 Rd 4, Bahrain</td><td class="team">7.23 Racing (run by Hitech)</td><td class="res win">P2, Race 1 · WIN, Race 2</td></tr>
+              <tr><td>Saudi F4 Rd 5 Race 1, Lusail · 10 Dec</td><td class="team">7.23 Racing (run by Hitech)</td><td class="res win">WIN · 25:37.718</td></tr>
+              <tr><td>Saudi F4 Rd 5 Race 2, Lusail · 11 Dec</td><td class="team">7.23 Racing (run by Hitech)</td><td class="res win">WIN · 25:59.758</td></tr>
+              <tr><td>Saudi F4 Rd 6 Race 1, Lusail · 13 Dec</td><td class="team">7.23 Racing (run by Hitech)</td><td class="res win">WIN · 26:50.848</td></tr>
+              <tr><td>Saudi F4 Rd 6 Race 2, Lusail · 14 Dec</td><td class="team">7.23 Racing (run by Hitech)</td><td class="res win">WIN · 25:26.426</td></tr>
               <tr><td>F4 CEZ Rd 6, Hungaroring</td><td class="team">Hitech</td><td class="res">P4 overall · P2 rookie</td></tr>
             </tbody>
           </table>
@@ -511,7 +534,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
 <section id="programme" class="programme">
   <div class="wrap pad">
     <h2>2026–27 programme</h2>
-    <p class="lede">Where Archie is racing next, and how firm each programme is.</p>
+    <p class="lede">The 2026 season and Archie&rsquo;s plans for 2027.</p>
     <div class="prog">
       <article class="confirmed">
         <span class="status">Confirmed</span>
@@ -532,13 +555,13 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         </ul>
       </article>
       <article>
-        <span class="status now">Racing now</span>
-        <p class="lbl">Rest of 2026 · December</p>
+        <span class="status">Champion</span>
+        <p class="lbl">2026 season · 6 rounds</p>
         <h3>Aramco F4 Saudi Arabian Championship</h3>
         <ul class="upcoming">
-          <li><span>Testing<small>Lusail International Circuit</small></span><span class="date">9 Dec</span></li>
-          <li><span>Round 5<small>Lusail International Circuit</small></span><span class="date">10–11 Dec</span></li>
-          <li><span>Round 6<small>Lusail International Circuit</small></span><span class="date">13–14 Dec</span></li>
+          <li><span>Round 5<small>Lusail · 10–11 Dec</small></span><span class="date">P1 / P1</span></li>
+          <li><span>Round 6<small>Lusail · 13–14 Dec</small></span><span class="date">P1 / P1</span></li>
+          <li><span>Final standings</span><span class="date">P1 · 266 points</span></li>
         </ul>
       </article>
       <article class="confirmed">
@@ -580,10 +603,16 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
   </div>
 </section>
 
-<section>
+<section id="photos">
   <div class="wrap pad">
     <h2>Race weekends</h2>
     <p class="lede">Race weekends produce a steady stream of podium, parc fermé and on-track photography that partners can use in their own marketing.</p>
+    <div class="lusail" role="group" aria-label="Lusail, Qatar, December 2026">
+      <figure class="photo"><img src="images/lusail-trophies.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Archie holding two trophies on the Saudi F4 podium"><figcaption>On the podium</figcaption></figure>
+      <figure class="photo"><img src="images/lusail-start.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="The Saudi F4 field spreads across the main straight at Lusail"><figcaption>Race start, Lusail</figcaption></figure>
+      <figure class="photo"><img src="images/lusail-40.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Archie racing the silver and blue number 40 through a floodlit corner"><figcaption>#40 under the lights</figcaption></figure>
+      <figure class="photo"><img src="images/lusail-celebration.webp" width="864" height="1536" loading="lazy" decoding="async" alt="Archie standing on his car with arms crossed in the Lusail pit lane"><figcaption>After the win</figcaption></figure>
+    </div>
     <div class="gallery">
       <figure class="photo wide"><img src="images/saudi-f4-podium.jpg" loading="lazy" decoding="async" alt="Archie Owen on the top step of the Aramco F4 Saudi Arabian Championship podium" style="object-position:50% 30%"><figcaption>Top step of the podium, Saudi F4</figcaption></figure>
       <figure class="photo tall"><img src="images/bahrain-p1-parc-ferme.jpg" loading="lazy" decoding="async" alt="Archie Owen's #40 car behind the P1 board in parc fermé under the floodlights in Bahrain" style="object-position:50% 55%"><figcaption>P1 in parc fermé, Bahrain</figcaption></figure>
@@ -627,7 +656,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
     <h3 class="d sub">Championship audiences</h3>
     <div class="aud aud-champ">
       <article>
-        <p class="lbl"><span class="status now">Racing now</span> 2026</p>
+        <p class="lbl"><span class="status">Champion</span> 2026</p>
         <h3>Aramco F4 Saudi Arabian Championship</h3>
         <p class="big">19K+</p>
         <p class="lbl" style="margin-top:-4px">F4 livestream views, first 4 rounds</p>
@@ -743,7 +772,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         <thead><tr><th>Programme</th><th>Status</th><th>Supporter</th><th>Partner</th><th>Principal</th></tr></thead>
         <tbody>
           <tr><td>Full 2027 programme, 12 months<small>Saudi F4, FT4, British F4 and F4 CEZ, plus testing and Instagram</small></td><td><span class="status">Part confirmed</span></td><td>£3,000 + VAT</td><td>£13,000 + VAT</td><td>£25,000 + VAT</td></tr>
-          <tr><td>Saudi F4, rest of 2026<small>2 rounds left, December</small></td><td><span class="status now">Racing now</span></td><td>£1,000 + VAT</td><td>£5,000 + VAT</td><td>£10,000 + VAT</td></tr>
+          <tr><td>Saudi F4, 2026<small>Season complete</small></td><td><span class="status">Champion</span></td><td>£1,000 + VAT</td><td>£5,000 + VAT</td><td>£10,000 + VAT</td></tr>
           <tr><td>FT4 Winter Series with Hitech<small>4 rounds, Jan–Feb 2027</small></td><td><span class="status">Confirmed</span></td><td>£750 + VAT</td><td>£3,500 + VAT</td><td>£7,500 + VAT</td></tr>
           <tr><td>F4 CEZ with Jenzer Motorsport<small>6 rounds, Apr–Sep 2027</small></td><td><span class="status">Confirmed</span></td><td>£1,000 + VAT</td><td>£5,000 + VAT</td><td>£10,000 + VAT</td></tr>
         </tbody>
