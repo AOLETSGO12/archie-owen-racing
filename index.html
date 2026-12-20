@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Archie Owen, 15-year-old Welsh Formula 4 race winner with Hitech for 2027 British F4. Saudi F4 championship leader with four wins from eight races.">
+<meta name="description" content="Archie Owen, 2026 Saudi F4 champion with eight wins and 12 podiums from 12 races. The Welsh driver joins Hitech for the 2027 British F4 season.">
 <meta property="og:title" content="Archie Owen Racing">
-<meta property="og:description" content="Hitech British F4 driver for 2027. Saudi F4 championship leader with four wins in his first season of car racing.">
-<meta property="og:image" content="https://archieowenracing.com/images/jeddah-race-win.jpg">
-<meta property="og:image:width" content="1800">
-<meta property="og:image:height" content="1200">
-<meta property="og:image:alt" content="Archie Owen holding his Saudi F4 race-winner's trophy">
+<meta property="og:description" content="Four wins at Lusail, eight in the season and the 2026 Saudi F4 title for Archie Owen. He joins Hitech for British F4 in 2027.">
+<meta property="og:image" content="https://archieowenracing.com/images/lusail-p1.webp">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Archie Owen holding the P1 board at Lusail under the floodlights">
 <meta property="og:url" content="https://archieowenracing.com/">
 <meta property="og:site_name" content="Archie Owen Racing">
 <meta name="twitter:card" content="summary_large_image">
@@ -60,19 +60,34 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--red-hi); outlin
 .hero::before { content: none; position: absolute; inset: 0; opacity: .08;
   background-image: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 50%); background-size: 48px 48px;
   -webkit-mask-image: linear-gradient(to left, #000, transparent 60%); mask-image: linear-gradient(to left, #000, transparent 60%); }
-.hero .wrap { position: relative; padding-block: 24px 88px; }
 nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .brand { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: .03em; }
 .brand span { color: var(--red); }
 nav .btn { padding: 8px 16px; font-size: 14px; background: rgba(244,244,246,.08); border: 0; }
-.hero .eyebrow { margin-top: 0; }
-.hero h1 { margin-top: 16px; }
-.hero .lede { font-size: 18px; margin-top: 24px; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.stats { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-.stats div { background: var(--bg); padding: 20px; }
-.stats dt { font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--faint); }
-.stats dd { margin: 4px 0 0; font-family: var(--display); font-weight: 800; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; }
+
+.hero .wrap { position: relative; padding-top: 24px; padding-bottom: 24px; }
+.hero-text { margin-top: clamp(64px, 6vw, 96px); }
+.driver-line { display: flex; align-items: center; font-weight: 700; font-size: 13px; letter-spacing: .15em; text-transform: uppercase; }
+.driver-line::before { content: ""; width: 30px; height: 3px; margin-right: 12px; background: var(--red); }
+.driver-line span { color: var(--red-hi); margin: 0 8px; }
+.driver-line a { color: inherit; text-decoration: none; }
+.driver-line a:hover { text-decoration: underline; }
+.hero h1 { margin: 16px 0 20px; font-size: clamp(84px, 10vw, 128px); }
+.champion {
+  display: inline-flex; max-width: 100%; align-items: center; padding: .3em 1em .32em .5em;
+  color: #181208; background: linear-gradient(108deg, #e7b54d, #ffe2a0 47%, #edbd5c);
+  clip-path: polygon(0 0, 100% 0, calc(100% - .45em) 100%, 0 100%);
+  font: 800 clamp(24px, 3vw, 36px)/1.04 var(--display); text-transform: uppercase; letter-spacing: .015em;
+}
+.champion svg { width: .98em; height: .98em; margin-right: .3em; flex: none; }
+.champion strong { font-weight: 800; }
+.hero .lede { margin-top: 20px; max-width: min(45vw, 27rem); color: rgba(244,244,246,.9); font-size: 18px; text-shadow: 0 1px 12px #000; }
+.hero .ctas { margin: 26px 0 32px; gap: 0; }
+.hero .ctas a + a { margin-left: 12px; border-color: rgba(255,255,255,.32); background: rgba(0,0,0,.35); }
+.hero .ctas a.btn + a.btn:hover { background: #2a2a30; }
+.hero .ctas span { margin-left: 5px; }
+.credit { text-align: right; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
 
 /* timeline */
 .tl { list-style: none; margin: 48px 0 0; padding: 0; border-left: 1px solid rgba(244,244,246,.18); }
@@ -90,9 +105,6 @@ nav .btn { padding: 8px 16px; font-size: 14px; background: rgba(244,244,246,.08)
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--faint); background: rgba(244,244,246,.04); padding: 12px 14px; }
 td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; }
-td.team { color: var(--muted); }
-td.res { font-weight: 700; }
-td.res.win { color: var(--red-hi); }
 .upcoming { list-style: none; margin: 16px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; }
 .upcoming li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 12px 14px; border-top: 1px solid var(--line); }
 .upcoming li:first-child { border-top: 0; }
@@ -189,7 +201,6 @@ td.res.win { color: var(--red-hi); }
 footer { border-top: 1px solid var(--line); padding-block: 28px; text-align: center; color: var(--faint); font-size: 14px; }
 
 @media (max-width: 760px) {
-  .stats { grid-template-columns: 1fr 1fr; }
   .two, .tiers { grid-template-columns: 1fr; }
   .figs { grid-template-columns: 1fr 1fr; gap: 16px; }
   .figs figure:first-child { grid-column: 1 / -1; }
@@ -198,31 +209,36 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; text-align: cen
 }
 
 
-.hero-bg { position: absolute; top: 0; bottom: 0; right: 0; width: 72%; }
-.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 45% center; display: block; max-width: 100%; }
-.hero-bg::before, .hero-bg::after { content: ""; position: absolute; inset: 0; }
-.hero-bg::before { background: linear-gradient(to right, var(--bg), rgba(11,11,14,.3) 30%, transparent); }
-.hero-bg::after { background: linear-gradient(to top, var(--bg), transparent 40%, rgba(11,11,14,.6)); }
-.hero-text { max-width: 36rem; margin-top: 112px; }
-.hero-text .lede { max-width: 28rem; color: rgba(244,244,246,.85); text-shadow: 0 1px 12px rgba(0,0,0,.9); }
-.hero h1 { text-shadow: 0 4px 18px rgba(0,0,0,.5); }
-.hero .eyebrow { color: var(--red-hi); }
-.hero nav .btn, .hero .ctas .btn:not(.red) { background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.stats { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); margin-top: 80px; }
-.stats div { background: rgba(11,11,14,.75); }
-.credit { margin-top: 12px; text-align: right; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--faint); }
-@media (max-width: 760px) {
-  .hero-bg { left: 0; width: 100%; bottom: auto; height: 460px; }
-  .hero-bg::before { background: linear-gradient(to bottom, rgba(11,11,14,.7), transparent 50%, var(--bg)); }
-  .hero-bg::after { content: none; }
-  .hero-text { margin-top: 330px; }
+.hero-bg { position: absolute; top: 0; bottom: 0; right: 0; width: 65%; max-width: 1280px; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 55%; display: block; max-width: 100%; }
+.hero-bg::before, .hero-bg::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.hero-bg::before { background: linear-gradient(to right, var(--bg), rgba(11,11,14,.62) 23%, transparent 57%); }
+.hero-bg::after { background: linear-gradient(to top, var(--bg), transparent 42%, transparent 77%, rgba(11,11,14,.92) 95%); }
+@media (min-width: 1970px) {
+  .hero-bg { right: calc(50% - 985px); }
+  .hero-bg::after { background: linear-gradient(to left, var(--bg), transparent 24%), linear-gradient(to top, var(--bg), transparent 42%, transparent 77%, rgba(11,11,14,.92) 95%); }
 }
-.hero-grid { display: block; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; margin-top: 40px; }
-.hero-grid > div { min-width: 0; }
+.hero h1 { text-shadow: 0 4px 18px rgba(0,0,0,.5); }
+@media (max-width: 760px) {
+  .hero-bg { left: 50%; transform: translateX(-50%); top: 86px; width: 100%; min-width: 560px; bottom: auto; height: 368px; }
+  .hero-bg img { object-position: center 51%; }
+  .hero-bg::before { background: linear-gradient(to bottom, var(--bg), transparent 22%, transparent 60%, var(--bg) 83%); }
+  .hero-bg::after { content: none; }
+}
 .photo { position: relative; margin: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-2); }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: 100%; }
 .photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 14px 10px; font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.88); background: linear-gradient(to top, rgba(0,0,0,.8), transparent); }
 .hero-photo { aspect-ratio: 3 / 2; max-width: 100%; }
+.lusail { display: grid; grid-template-columns: 1.15fr 1.38fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; margin-top: 40px; height: min(52vw, 560px); }
+.lusail figure:first-child { grid-row: 1 / 3; }
+.lusail figure:last-child { grid-area: 1 / 3 / 3 / 4; }
+.lusail + .gallery { margin-top: 12px; }
+@media (max-width: 760px) {
+  .lusail { grid-template-columns: 1fr 1fr; grid-template-rows: 76vw 59vw 59vw; height: auto; }
+  .lusail figure { grid-column: span 2; }
+  .lusail figure:first-child, .lusail figure:last-child { grid-area: 1 / auto / 2 / span 1; }
+  .lusail figcaption { font-size: 11px; letter-spacing: .08em; padding-inline: 10px; }
+}
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; gap: 12px; margin-top: 40px; }
 .gallery .wide { grid-column: span 2; grid-row: span 2; }
 .gallery .tall { grid-row: span 2; }
@@ -230,7 +246,6 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; text-align: cen
 .gallery .card b { font-family: var(--display); font-weight: 800; font-size: 52px; line-height: 1; }
 .gallery .card p { margin-top: 10px; color: rgba(255,255,255,.92); }
 @media (max-width: 760px) {
-  .hero-grid { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
   .gallery .wide { grid-row: span 1; }
   .gallery .photo.tall:last-child { grid-column: span 2; }
@@ -287,11 +302,47 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; text-align: cen
 .foot img { height: 26px; width: auto; }
 .foot a { color: inherit; }
 nav { flex-wrap: wrap; }
-.navlinks { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.navlinks a { color: var(--fg); text-decoration: none; font-weight: 600; font-size: 14px; opacity: .85; }
-.navlinks a:hover { opacity: 1; color: var(--red-hi); }
-.tagline { margin-top: 14px; display: inline-block; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: .06em; text-transform: uppercase; background: var(--red); padding: 6px 14px; border-radius: 6px; }
-.stats dd { font-size: 46px; }
+.navlinks { display: flex; flex-wrap: wrap; margin: 0 -9px; }
+.navlinks a { color: var(--fg); text-decoration: none; font-weight: 600; font-size: 14px; padding: 6px 9px; text-shadow: 0 1px 5px #000; }
+.navlinks a:hover { color: var(--red-hi); }
+@media (min-width: 1550px) {
+  .hero-bg img { object-position: 38% 51%; }
+}
+@media (max-width: 840px) {
+  .navlinks a { padding-inline: 6px; font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .hero .wrap { padding: 14px 16px 20px; }
+  .hero nav { display: block; }
+  .hero .brand { display: flex; width: max-content; margin: auto; gap: 0; }
+  .hero .brand-name { margin-left: 8px; }
+  .navlinks { display: flex; margin: 6px 0 0; justify-content: space-between; }
+  .navlinks a { padding: 5px 0; }
+  .hero-text { margin-top: 302px; }
+  .driver-line { font-size: 11px; letter-spacing: .12em; }
+  .driver-line::before { width: 18px; margin-right: 8px; }
+  .hero h1 { margin: 10px 0 14px; font-size: clamp(46px, 14.2vw, 85px); }
+  .hero h1 br { display: none; }
+  .champion { font-size: clamp(20px, 6.6vw, 34px); }
+  .hero .lede { max-width: 30rem; margin-top: 16px; font-size: 16px; }
+  .hero .ctas { margin: 20px 0 24px; }
+  .hero .ctas a { padding: 11px 14px; font-size: 14px; }
+  .hero .ctas a + a { margin-left: 8px; }
+  .credit { font-size: 10px; text-align: left; letter-spacing: .09em; }
+}
+@media (max-width: 520px) {
+  .navlinks { display: grid; grid-template-columns: 1fr .85fr 1.4fr; justify-content: space-between; text-align: center; }
+  .navlinks a { padding: 4px 0; }
+  .navlinks a:nth-child(3n+1) { text-align: left; }
+  .navlinks a:nth-child(3n) { text-align: right; }
+  .hero .hero-bg { top: 105px; }
+  .hero-text { margin-top: 293px; }
+}
+@media (max-width: 365px) {
+  .hero .ctas a { font-size: 13px; padding: 11px 9px; }
+  .driver-line { font-size: 10px; }
+}
+
 .news { border-top: 1px solid var(--line); }
 .newsgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; margin-top: 32px; align-items: start; }
 .newsgrid > * { min-width: 0; }
@@ -304,7 +355,61 @@ nav { flex-wrap: wrap; }
 .press a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; color: var(--fg); text-decoration: none; font-weight: 600; }
 .press a:hover { border-color: var(--red); }
 .press span { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 600; margin-bottom: 4px; }
-.results { margin-top: 56px; max-width: 760px; }
+/* Race results */
+.results { --gold: #f5ce7d; }
+.results .wrap { padding-top: 52px; padding-bottom: 52px; }
+.season { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 6%; }
+.results h2 { font-size: clamp(36px, 4vw, 50px); }
+.results h2 span { color: var(--red-hi); }
+.results h3 { font-size: 19px; line-height: 1.3; margin: 0; }
+.results h3 span { color: var(--muted); font-weight: 500; }
+.season-summary h3 { margin-top: 14px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; margin: 24px 0; gap: 20px 0; }
+.results dt { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.results dd { margin: 3px 0 0; font: 800 44px/1 var(--display); font-variant-numeric: tabular-nums; }
+.stats div:first-child dd { color: var(--gold); }
+.stats dd span { color: var(--muted); font-size: .65em; }
+.results a { color: var(--fg); text-decoration: none; }
+.results a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.standings { display: inline-block; font-weight: 600; font-size: 14px; padding: 4px 0; }
+.results a svg { width: 14px; height: 14px; vertical-align: -1px; color: var(--red-hi); margin-left: 3px; }
+.race-board { font-variant-numeric: tabular-nums; }
+.race-board th, .race-board td { padding: 10px 12px; text-align: center; vertical-align: middle; }
+.race-board thead th { background: none; color: var(--muted); letter-spacing: .1em; }
+.race-board tbody th, .race-board td { font-size: 16px; font-weight: 600; line-height: 1.35; border-top: 1px solid var(--line); }
+.race-board th:first-child { text-align: left; padding-left: 0; }
+.race-board tbody th { color: var(--fg); text-transform: none; letter-spacing: normal; background: none; }
+.race-board th span { display: inline-block; width: 2em; font-size: .87em; color: var(--muted); }
+.race-board tr > :last-child { text-align: right; padding-right: 0; }
+.race-board b { display: inline-block; line-height: 1.45; min-width: 2.4em; border-radius: 4px; color: var(--gold); background: rgba(243,192,94,.12); }
+.race-board small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 4px; }
+.race-board th small { padding-left: 32px; }
+.weekends { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; margin-top: 36px; }
+.weekends article { padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.weekends p { color: var(--muted); font-size: 14px; margin: 5px 0 16px; }
+.weekends dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: auto 0 0; }
+.weekends dl div + div { padding-left: 20%; border-left: 1px solid var(--line); }
+.weekends dd { font-size: 26px; }
+@media (max-width: 900px) {
+  .season { gap: 4%; }
+  .race-board th, .race-board td { padding-inline: 6px; }
+}
+@media (max-width: 760px) {
+  .results .wrap { padding-top: 36px; padding-bottom: 36px; }
+  .season, .weekends { grid-template-columns: 1fr; gap: 24px; }
+  .stats { grid-template-columns: repeat(4, auto); justify-content: space-between; margin: 18px 0 12px; }
+  .stats dd { font-size: 32px; }
+  .results dt { font-size: 10px; letter-spacing: .05em; }
+  .weekends { margin-top: 28px; }
+}
+@media (max-width: 440px) {
+  .race-board th, .race-board td { padding: 9px 3px; }
+  .race-board thead th { font-size: 10px; letter-spacing: .05em; }
+  .race-board tbody th, .race-board td { font-size: 14px; }
+  .race-board small { font-size: 11px; }
+  .race-board th small { padding-left: 27px; }
+}
+
 .prog { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
 .prog article { border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: rgba(244,244,246,.03); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .prog article.confirmed { border-color: rgba(225,29,46,.55); background: rgba(225,29,46,.08); }
@@ -361,8 +466,6 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
 @media (max-width: 600px) {
   .benefits, .aud.aud-champ, .tiers.two-tier, .enquiry { grid-template-columns: 1fr; }
   .lead-offer { padding: 22px; }
-  .navlinks { order: 3; width: 100%; }
-  .tagline { font-size: 18px; }
 }
 
 .tier-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -420,11 +523,12 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
 
 
 <section class="hero">
-  <div class="hero-bg"><img src="images/jeddah-race-win.jpg" fetchpriority="high" decoding="async" alt="Archie Owen holding his first-place trophy after Saudi F4 Round 2 Race 2" style="object-position:60% 30%"></div>
+  <div class="hero-bg"><img src="images/lusail-trophies.webp" width="1024" height="1536" fetchpriority="high" decoding="async" alt="Archie Owen holding both trophies on the Saudi F4 podium at Lusail"></div>
   <div class="wrap">
     <nav aria-label="Main">
       <a class="brand" href="#top"><svg class="logo" role="img" aria-label="Archie Owen #40 logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1849 1055" fill="#fd0003"><path fill-rule="evenodd" d="M0 1046 L276 1047 L400 832 L124 832 Z M599 8 L249 615 L523 615 L521 626 L402 831 L724 831 L726 1047 L968 1047 L969 788 L1063 617 L969 615 L969 8 Z M724 279 L725 616 L528 617 L527 612 L719 280 Z M1244 18 L1206 41 L1184 63 L1172 80 L1152 126 L1144 170 L1143 871 L1150 921 L1170 971 L1185 992 L1205 1012 L1226 1027 L1262 1043 L1311 1053 L1663 1054 L1719 1046 L1763 1028 L1795 1004 L1822 969 L1841 921 L1848 872 L1848 182 L1841 133 L1822 85 L1800 55 L1768 29 L1732 12 L1687 2 L1328 0 L1281 6 Z M1412 215 L1571 214 L1590 220 L1602 236 L1604 809 L1598 826 L1590 834 L1578 839 L1413 839 L1401 834 L1393 826 L1388 815 L1387 246 L1393 228 L1401 220 Z"/></svg><span class="brand-name">ARCHIE OWEN</span></a>
       <div class="navlinks">
+        <a href="#results">Results</a>
         <a href="#career">Archie</a>
         <a href="#programme">2027 Programme</a>
         <a href="#sponsor">Partnerships</a>
@@ -432,24 +536,91 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         <a href="#contact">Contact</a>
       </div>
     </nav>
-    <div class="hero-grid"><div class="hero-text">
-    <p class="eyebrow">Welsh · Formula 4 · Championship leader</p>
-    <h1>Archie<br>Owen</h1>
-    <p class="tagline">Hitech British F4 Driver · 2027</p>
-    <p class="lede">Confirmed with Hitech for a full 2027 British F4 season. Archie made his car-racing debut in September 2026, has won four of his first eight Saudi F4 races, finished on the podium in all eight, and leads the championship by 47 points.</p>
-    <div class="ctas">
-      <a class="btn red" href="#sponsor">Partner with Archie</a>
-      <a class="btn" href="#programme">2027 programme</a>
+    <div class="hero-text">
+      <p class="driver-line">Wales <span>·</span> <a href="#programme">Hitech British F4 · 2027</a></p>
+      <h1>Archie<br> Owen</h1>
+      <p class="champion">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M8 4h16v6c0 7-4 11-8 11s-8-4-8-11zM8 7H3c0 6 2 9 6.5 10M24 7h5c0 6-2 9-6.5 10M16 21v4m-4 0h8l2 4H10z"/>
+        </svg>
+        <strong>2026 Saudi F4 Champion</strong>
+      </p>
+      <p class="lede">Archie sealed the title with two races to spare. Eight wins and 12 podiums from 12 starts put him 78 points clear of Isaac Seah.</p>
+      <div class="ctas">
+        <a class="btn red" href="#sponsor">Partner with Archie</a>
+        <a class="btn" href="#results">Race results <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
+    <p class="credit">Saudi F4 · Lusail, Qatar · December 2026</p>
+  </div>
+</section>
+
+<section id="results" class="results alt" aria-labelledby="results-title">
+  <div class="wrap">
+    <div class="season">
+      <div class="season-summary">
+        <h2 id="results-title"><span>2026</span> Race results</h2>
+        <h3>Saudi F4 <span>· 7.23 Racing</span></h3>
+        <dl class="stats">
+          <div><dt>Championship</dt><dd>P1</dd></div>
+          <div><dt>Wins</dt><dd>8</dd></div>
+          <div><dt>Podiums</dt><dd>12 <span>/ 12</span></dd></div>
+          <div><dt>Points</dt><dd>266</dd></div>
+        </dl>
+        <a class="standings" href="https://www.f4saudiarabia.com/results?year=2026" target="_blank" rel="noopener">Official Saudi F4 standings <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+      </div>
+      <table class="race-board" aria-label="2026 Saudi F4 finishes and points by round, with race times at Lusail">
+        <thead>
+          <tr><th scope="col">Round</th><th scope="col">Race 1</th><th scope="col">Race 2</th><th scope="col">Pts</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span>01</span> Jeddah</th>
+            <td><b>P1</b></td><td>P3</td><td>40</td>
+          </tr>
+          <tr>
+            <th scope="row"><span>02</span> Jeddah</th>
+            <td>P3</td><td><b>P1</b></td><td>40</td>
+          </tr>
+          <tr>
+            <th scope="row"><span>03</span> Bahrain</th>
+            <td><b>P1</b></td><td>P2</td><td>43</td>
+          </tr>
+          <tr>
+            <th scope="row"><span>04</span> Bahrain</th>
+            <td>P2</td><td><b>P1</b></td><td>43</td>
+          </tr>
+          <tr>
+            <th scope="row"><span>05</span> Lusail<small>10–11 Dec</small></th>
+            <td><b>P1</b><small>25:37.718</small></td><td><b>P1</b><small>25:59.758</small></td><td>50</td>
+          </tr>
+          <tr>
+            <th scope="row"><span>06</span> Lusail<small>13–14 Dec</small></th>
+            <td><b>P1</b><small>26:50.848</small></td><td><b>P1</b><small>25:26.426</small></td><td>50</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+    <div class="weekends">
+      <article>
+        <h3><a href="https://www.f4-cez.com/2026-results/" target="_blank" rel="noopener">F4 CEZ <span>· Hungaroring</span> <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 13 13 3M4 3h9v9"/></svg></a></h3>
+        <p>Hitech · P2 in the rookie class in the final</p>
+        <dl>
+          <div><dt>Race 2</dt><dd>P10</dd></div>
+          <div><dt>Race 3</dt><dd>P11</dd></div>
+          <div><dt>Final</dt><dd>P4</dd></div>
+        </dl>
+      </article>
+      <article>
+        <h3><a href="https://www.tsl-timing.com/event/263903" target="_blank" rel="noopener">British F4 <span>· Silverstone</span> <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 13 13 3M4 3h9v9"/></svg></a></h3>
+        <p>Hitech · Seven places gained in Race 3 on debut</p>
+        <dl>
+          <div><dt>Race 1</dt><dd>P23</dd></div>
+          <div><dt>Race 2</dt><dd>P27</dd></div>
+          <div><dt>Race 3</dt><dd>P14</dd></div>
+        </dl>
+      </article>
     </div>
-    <dl class="stats">
-      <div><dt>Saudi F4 wins</dt><dd>4</dd></div>
-      <div><dt>Saudi F4 podiums</dt><dd>8</dd></div>
-      <div><dt>Saudi F4 standings after Rd 4</dt><dd>P1</dd></div>
-      <div><dt>2027 British F4</dt><dd>Hitech</dd></div>
-    </dl>
-    <p class="credit">1st place, Saudi F4 Round 2 Race 2 · Jeddah</p>
   </div>
 </section>
 
@@ -464,6 +635,8 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         <figcaption><strong>Dominic Stott</strong>, Hitech British F4 Team Manager</figcaption>
       </figure>
       <ul class="press">
+        <li><a href="https://www.f4saudiarabia.com/results?year=2026" target="_blank" rel="noopener"><span>Saudi F4 · Final standings</span>Archie Owen wins the 2026 title with 266 points</a></li>
+        <li><a href="https://www.arabnews.com/motorsport/archie-owen-caps-2026-aramco-f4-saudi-arabian-championship-with-fifth-straight-victory-in-lusail-3016569" target="_blank" rel="noopener"><span>Arab News · 15 Dec 2026</span>Fifth win in a row for Owen in the Lusail finale</a></li>
         <li><a href="https://fiaformula4.com/archie-owen-steps-up-with-hitech-for-2027-british-f4/" target="_blank" rel="noopener"><span>FIA British F4 · 28 Oct 2026</span>Archie Owen steps up with Hitech for 2027 British F4</a></li>
         <li><a href="https://www.arabnews.com/motorsport/archie-owen-ends-marlon-bayers-winning-streak-to-win-race-2-of-aramco-f4-saudi-arabian-championship-round-2-3005551" target="_blank" rel="noopener"><span>Arab News · Oct 2026</span>Archie Owen ends Marlon Bayer&rsquo;s winning streak to win Race 2 of Round 2</a></li>
         <li><a href="https://english.aawsat.com/sports/5325393-archie-owen-claims-maiden-f4-victory-aramco-saudi-arabian-championship-opener" target="_blank" rel="noopener"><span>Asharq Al-Awsat · 3 Oct 2026</span>Archie Owen claims maiden F4 victory in Saudi championship opener</a></li>
@@ -485,33 +658,18 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
       <li class="win"><p class="when">Oct 2026</p><h3>P4 and a rookie podium on F4 CEZ debut, Hungaroring</h3><p>Hitech's sole entry at the F4 CEZ season finale in Hungary. Fourth overall and second in the rookie class, in a new championship against a new field.</p></li>
       <li class="win"><p class="when">Nov 2026</p><h3>Bahrain double podium takes the championship lead</h3><p>Wins Race 1 of Round 3 at the Bahrain International Circuit by 0.575s and finishes second in Race 2, moving to the top of the Saudi F4 standings with a 40-point lead.</p></li>
       <li class="win"><p class="when">Nov 2026</p><h3>Lights-to-flag win extends the lead</h3><p>Second in Race 1 of Round 4 at Bahrain, then leads every lap of Race 2 to win by 2.6s. Eight podiums from eight Saudi F4 races, and a 47-point championship lead.</p></li>
+      <li class="win"><p class="when">10 Dec 2026</p><h3>First win at Lusail</h3><p>Archie wins Round 5 Race 1 for 7.23 Racing, finishing 4.132 seconds ahead of Harrison Mackie. He sets the fastest lap of the race in 1:57.143.</p></li>
+      <li class="win"><p class="when">11 Dec 2026</p><h3>Saudi F4 champion with two races to spare</h3><p>A second win at Lusail takes Archie to 216 points. With a 64-point lead over Isaac Seah, he seals the title before the final round.</p></li>
+      <li class="win"><p class="when">13 Dec 2026</p><h3>Seven wins for the season</h3><p>Archie opens Round 6 with his fourth consecutive win, finishing 8.642 seconds clear of Seah over 12 laps.</p></li>
+      <li class="win"><p class="when">14 Dec 2026</p><h3>Four out of four in Qatar</h3><p>Archie passes Seah on lap eight and wins the final race by 8.750 seconds. His fastest lap of 1:56.835 caps a season of 12 podiums in 12 races.</p></li>
     </ol>
-
-    <div class="results">
-      <div>
-        <h3 class="d">2026 Formula 4 results</h3>
-        <div class="tablebox">
-          <table>
-            <thead><tr><th>Event</th><th>Team</th><th>Result</th></tr></thead>
-            <tbody>
-              <tr><td>British F4, Silverstone</td><td class="team">Hitech</td><td class="res">Debut: P14 in the final race, up 7 places</td></tr>
-              <tr><td>Saudi F4 Rd 1, Jeddah</td><td class="team">7.23 Racing (run by Hitech)</td><td class="res win">WIN, Race 1</td></tr>
-              <tr><td>Saudi F4 Rd 2, Jeddah</td><td class="team">7.23 Racing (run by Hitech)</td><td class="res win">WIN, Race 2 (from P3)</td></tr>
-              <tr><td>Saudi F4 Rd 3, Bahrain</td><td class="team">7.23 Racing (run by Hitech)</td><td class="res win">WIN, Race 1 · P2, Race 2</td></tr>
-              <tr><td>Saudi F4 Rd 4, Bahrain</td><td class="team">7.23 Racing (run by Hitech)</td><td class="res win">P2, Race 1 · WIN, Race 2</td></tr>
-              <tr><td>F4 CEZ Rd 6, Hungaroring</td><td class="team">Hitech</td><td class="res">P4 overall · P2 rookie</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
 <section id="programme" class="programme">
   <div class="wrap pad">
     <h2>2026–27 programme</h2>
-    <p class="lede">Where Archie is racing next, and how firm each programme is.</p>
+    <p class="lede">The 2026 season and Archie&rsquo;s plans for 2027.</p>
     <div class="prog">
       <article class="confirmed">
         <span class="status">Confirmed</span>
@@ -532,13 +690,13 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         </ul>
       </article>
       <article>
-        <span class="status now">Racing now</span>
-        <p class="lbl">Rest of 2026 · December</p>
+        <span class="status">Champion</span>
+        <p class="lbl">2026 season · 6 rounds</p>
         <h3>Aramco F4 Saudi Arabian Championship</h3>
         <ul class="upcoming">
-          <li><span>Testing<small>Lusail International Circuit</small></span><span class="date">9 Dec</span></li>
-          <li><span>Round 5<small>Lusail International Circuit</small></span><span class="date">10–11 Dec</span></li>
-          <li><span>Round 6<small>Lusail International Circuit</small></span><span class="date">13–14 Dec</span></li>
+          <li><span>Round 5<small>Lusail · 10–11 Dec</small></span><span class="date">P1 / P1</span></li>
+          <li><span>Round 6<small>Lusail · 13–14 Dec</small></span><span class="date">P1 / P1</span></li>
+          <li><span>Final standings</span><span class="date">P1 · 266 points</span></li>
         </ul>
       </article>
       <article class="confirmed">
@@ -580,10 +738,16 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
   </div>
 </section>
 
-<section>
+<section id="photos">
   <div class="wrap pad">
     <h2>Race weekends</h2>
     <p class="lede">Race weekends produce a steady stream of podium, parc fermé and on-track photography that partners can use in their own marketing.</p>
+    <div class="lusail" role="group" aria-label="Lusail, Qatar, December 2026">
+      <figure class="photo"><img src="images/lusail-p1.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Archie Owen holding the P1 board beside his car at Lusail under the floodlights" style="object-position:66% center"><figcaption>P1 at Lusail</figcaption></figure>
+      <figure class="photo"><img src="images/lusail-start.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="The Saudi F4 field spreads across the main straight at Lusail"><figcaption>Race start, Lusail</figcaption></figure>
+      <figure class="photo"><img src="images/lusail-40.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Archie racing the silver and blue number 40 through a floodlit corner"><figcaption>#40 under the lights</figcaption></figure>
+      <figure class="photo"><img src="images/lusail-celebration.webp" width="864" height="1536" loading="lazy" decoding="async" alt="Archie standing on his car with arms crossed in the Lusail pit lane"><figcaption>After the win</figcaption></figure>
+    </div>
     <div class="gallery">
       <figure class="photo wide"><img src="images/saudi-f4-podium.jpg" loading="lazy" decoding="async" alt="Archie Owen on the top step of the Aramco F4 Saudi Arabian Championship podium" style="object-position:50% 30%"><figcaption>Top step of the podium, Saudi F4</figcaption></figure>
       <figure class="photo tall"><img src="images/bahrain-p1-parc-ferme.jpg" loading="lazy" decoding="async" alt="Archie Owen's #40 car behind the P1 board in parc fermé under the floodlights in Bahrain" style="object-position:50% 55%"><figcaption>P1 in parc fermé, Bahrain</figcaption></figure>
@@ -627,7 +791,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
     <h3 class="d sub">Championship audiences</h3>
     <div class="aud aud-champ">
       <article>
-        <p class="lbl"><span class="status now">Racing now</span> 2026</p>
+        <p class="lbl"><span class="status">Champion</span> 2026</p>
         <h3>Aramco F4 Saudi Arabian Championship</h3>
         <p class="big">19K+</p>
         <p class="lbl" style="margin-top:-4px">F4 livestream views, first 4 rounds</p>
@@ -743,7 +907,7 @@ h3.d.sub { margin-top: 40px; font-size: 22px; }
         <thead><tr><th>Programme</th><th>Status</th><th>Supporter</th><th>Partner</th><th>Principal</th></tr></thead>
         <tbody>
           <tr><td>Full 2027 programme, 12 months<small>Saudi F4, FT4, British F4 and F4 CEZ, plus testing and Instagram</small></td><td><span class="status">Part confirmed</span></td><td>£3,000 + VAT</td><td>£13,000 + VAT</td><td>£25,000 + VAT</td></tr>
-          <tr><td>Saudi F4, rest of 2026<small>2 rounds left, December</small></td><td><span class="status now">Racing now</span></td><td>£1,000 + VAT</td><td>£5,000 + VAT</td><td>£10,000 + VAT</td></tr>
+          <tr><td>Saudi F4, 2026<small>Season complete</small></td><td><span class="status">Champion</span></td><td>£1,000 + VAT</td><td>£5,000 + VAT</td><td>£10,000 + VAT</td></tr>
           <tr><td>FT4 Winter Series with Hitech<small>4 rounds, Jan–Feb 2027</small></td><td><span class="status">Confirmed</span></td><td>£750 + VAT</td><td>£3,500 + VAT</td><td>£7,500 + VAT</td></tr>
           <tr><td>F4 CEZ with Jenzer Motorsport<small>6 rounds, Apr–Sep 2027</small></td><td><span class="status">Confirmed</span></td><td>£1,000 + VAT</td><td>£5,000 + VAT</td><td>£10,000 + VAT</td></tr>
         </tbody>
